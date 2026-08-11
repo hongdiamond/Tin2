@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIN HỌC - LỚP 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff6b9d;
+    --purple:#8e6bff;
+    --blue:#4fc3f7;
+    --yellow:#ffd166;
+    --green:#4ecdc4;
+    --dark:#2d2a4a;
+    --bg:#fef9f6;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;font-size:18px;}
+  body{
+    font-family:'Quicksand','Segoe UI','Comic Sans MS',Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    overflow-x:hidden;
+    font-size:1.7rem;
+    line-height:1.6;
+  }
+  h1,h2,h3,.brand{font-family:'Baloo 2','Comic Sans MS','Segoe UI',cursive;}
+
+  .blob{position:absolute;border-radius:50%;filter:blur(0px);opacity:.25;z-index:0;}
+
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6%;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(8px);
+    box-shadow:0 2px 14px rgba(0,0,0,.06);
+  }
+  .brand{font-size:1.7rem;font-weight:700;color:var(--purple);display:flex;align-items:center;gap:8px;}
+  nav a{
+    text-decoration:none;color:var(--dark);font-weight:600;margin-left:22px;font-size:13px;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--pink);}
+  .nav-links{display:flex;align-items:center;flex-wrap:wrap;}
+  @media (max-width:720px){ .nav-links a{margin-left:12px;font-size:13px;} }
+
+  header.hero{
+    position:relative;
+    padding:70px 6% 90px;
+    text-align:center;
+    background:linear-gradient(160deg,#fff0f6 0%, #f2f0ff 55%, #eaf9ff 100%);
+    overflow:hidden;
+  }
+  .hero .badge{
+    display:inline-block;background:var(--yellow);color:var(--dark);
+    padding:8px 20px;border-radius:999px;font-weight:700;font-size:1.5rem;
+    margin-bottom:18px;box-shadow:0 4px 0 rgba(0,0,0,.08);
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,5vw,3.4rem);
+    line-height:1.15;
+    color:var(--dark);
+    margin-bottom:14px;
+  }
+  .hero h1 span{color:var(--pink);}
+  .hero p.sub{
+    font-size:1.6rem;color:#5a5670;max-width:680px;margin:0 auto 30px;
+  }
+  .hero .school{
+    font-weight:700;color:var(--purple);
+  }
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    padding:16px 32px;border-radius:999px;font-weight:700;font-size:1.6rem;
+    text-decoration:none;display:inline-block;transition:transform .2s, box-shadow .2s;
+    border:none;cursor:pointer;font-family:'Quicksand','Segoe UI','Comic Sans MS',Arial,sans-serif;
+  }
+  .btn-primary{background:var(--pink);color:#fff;box-shadow:0 6px 0 #d1477a;}
+  .btn-secondary{background:#fff;color:var(--purple);box-shadow:0 6px 0 #cfc8ff;}
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary:hover{box-shadow:0 9px 0 #d1477a;}
+  .btn-secondary:hover{box-shadow:0 9px 0 #cfc8ff;}
+
+  .keyboard-strip{
+    display:flex;justify-content:center;gap:6px;margin-top:46px;flex-wrap:wrap;
+  }
+  .key{
+    width:42px;height:42px;border-radius:8px;background:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+    box-shadow:0 3px 0 rgba(0,0,0,.1);font-size:1.3rem;color:var(--dark);
+    animation:bounce 2.4s ease-in-out infinite;
+  }
+  .key:nth-child(odd){background:var(--blue);color:#fff;}
+  .key:nth-child(3n){background:var(--yellow);}
+  .key:nth-child(4n){background:var(--pink);color:#fff;}
+  .key:nth-child(2n){animation-delay:.3s;}
+  .key:nth-child(3n){animation-delay:.6s;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+  section{padding:70px 6%;position:relative;}
+  .section-title{text-align:center;margin-bottom:12px;font-size:clamp(1.9rem,3.5vw,2.6rem);}
+  .section-sub{text-align:center;color:#6b6680;max-width:680px;margin:0 auto 44px;font-size:1.6rem;}
+
+  .about-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;
+    max-width:1100px;margin:0 auto;
+  }
+  @media (max-width:820px){.about-wrap{grid-template-columns:1fr;}}
+  .about-card{
+    background:var(--card);border-radius:24px;padding:34px;
+    box-shadow:0 14px 30px rgba(120,100,200,.12);
+  }
+  .about-card h3{color:var(--purple);margin-bottom:14px;font-size:1.8rem;}
+  .about-card p{margin-bottom:10px;line-height:1.7;color:#4a4660;font-size:1.6rem;}
+  .pill-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:16px;}
+  .pill-list li{
+    display:flex;align-items:flex-start;gap:10px;line-height:1.6;color:#4a4660;font-size:1.6rem;
+  }
+  .pill-list li::before{
+    content:"✓";flex-shrink:0;background:var(--green);color:#fff;
+    width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:.95rem;margin-top:2px;
+  }
+  .avatar-block{
+    background:linear-gradient(135deg,var(--purple),var(--pink));
+    border-radius:24px;padding:40px;color:#fff;text-align:center;
+    box-shadow:0 16px 34px rgba(142,107,255,.28);
+  }
+  .avatar-circle{
+    width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.2);
+    display:flex;align-items:center;justify-content:center;font-size:3rem;
+    margin:0 auto 18px;border:4px solid rgba(255,255,255,.5);
+  }
+  .avatar-block h3{font-size:1.9rem;margin-bottom:6px;}
+  .avatar-block p{opacity:.9;font-size:1.6rem;}
+
+  .why-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:24px;max-width:1100px;margin:0 auto;
+  }
+  .why-card{
+    background:var(--card);border-radius:20px;padding:28px 24px;
+    text-align:center;box-shadow:0 10px 24px rgba(120,100,200,.1);
+    transition:transform .25s;
+  }
+  .why-card:hover{transform:translateY(-6px);}
+  .why-icon{font-size:2.6rem;margin-bottom:12px;}
+  .why-card h4{font-size:1.7rem;margin-bottom:8px;color:var(--dark);}
+  .why-card p{font-size:1.55rem;color:#6b6680;line-height:1.6;}
+
+  .lessons-bg{background:linear-gradient(180deg,#f5f3ff 0%, #fdf7ff 100%);border-radius:40px;margin:0 4%;}
+  .lesson-list{max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
+  .lesson-item{
+    background:var(--card);border-radius:18px;box-shadow:0 8px 22px rgba(120,100,200,.1);
+    overflow:hidden;border:2px solid transparent;transition:border-color .2s;
+  }
+  .lesson-item.open{border-color:var(--pink);}
+  .lesson-head{
+    display:flex;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;user-select:none;
+  }
+  .lesson-num{
+    flex-shrink:0;width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Baloo 2','Comic Sans MS','Segoe UI',cursive;
+    font-size:1.5rem;text-align:center;
+  }
+  .lesson-num.wide{width:66px;font-size:1.15rem;}
+  .lesson-head h4{flex:1;font-size:1.65rem;font-family:'Baloo 2','Comic Sans MS','Segoe UI',cursive;color:var(--dark);}
+  .lesson-toggle{
+    font-size:1.9rem;color:var(--pink);transition:transform .25s;flex-shrink:0;
+  }
+  .lesson-item.open .lesson-toggle{transform:rotate(45deg);}
+  .lesson-body{
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+    padding:0 22px;
+  }
+  .lesson-item.open .lesson-body{padding:0 22px 22px;}
+  .lesson-body .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:640px){.lesson-body .grid2{grid-template-columns:1fr;}}
+  .lesson-body h5{color:var(--purple);font-size:1.4rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;}
+  .lesson-body ul{padding-left:22px;color:#4a4660;font-size:1.55rem;line-height:1.6;}
+  .lesson-body ul li{margin-bottom:6px;}
+  .lesson-body p{color:#4a4660;font-size:1.55rem;line-height:1.6;margin-bottom:6px;}
+  .tag{
+    display:inline-block;background:var(--yellow);color:var(--dark);
+    font-size:1.3rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-left:8px;
+  }
+  .lesson-summary{
+    margin-top:18px;padding:18px 20px;border-radius:16px;
+    background:#fff0f0;border:2px dashed #e53935;
+  }
+  .lesson-summary .label{
+    display:block;font-weight:800;color:#e53935;text-transform:uppercase;
+    letter-spacing:.04em;font-size:1.35rem;margin-bottom:6px;font-family:'Baloo 2','Comic Sans MS','Segoe UI',cursive;
+  }
+  .lesson-summary p{
+    color:#e53935;font-weight:700;font-size:1.7rem;line-height:1.55;margin:0;
+  }
+  .lesson-summary ul{
+    margin:0;padding-left:24px;list-style:disc;
+  }
+  .lesson-summary ul li{
+    color:#e53935;font-weight:700;font-size:1.7rem;line-height:1.55;margin-bottom:4px;
+  }
+  .ai-example-list{padding-left:22px;color:#4a4660;font-size:1.55rem;line-height:1.6;}
+  .ai-example-list li{margin-bottom:8px;}
+
+  .practice-wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:26px;}
+  .practice-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+  .practice-tab{
+    padding:10px 20px;border-radius:999px;background:#fff;border:2px solid var(--purple);
+    color:var(--purple);font-weight:700;cursor:pointer;font-size:1.35rem;transition:all .2s;
+    font-family:'Quicksand','Segoe UI','Comic Sans MS',Arial,sans-serif;
+  }
+  .practice-tab.active{background:var(--purple);color:#fff;}
+  .practice-tab:hover{transform:translateY(-2px);}
+  .practice-stage{background:var(--card);border-radius:24px;padding:34px;box-shadow:0 14px 30px rgba(120,100,200,.12);}
+  .practice-bai-title{text-align:center;color:var(--purple);font-size:1.8rem;margin-bottom:18px;}
+  .practice-progress{margin-bottom:20px;}
+  .practice-progress-info{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:1.4rem;font-weight:700;color:var(--dark);margin-bottom:8px;
+  }
+  .practice-progress-info b{color:var(--pink);}
+  .practice-progress-info b#diamondLive{color:#00b8d9;transition:transform .2s;}
+  .practice-progress-info b#diamondLive.pulse{transform:scale(1.4);}
+  .practice-progress-bar{
+    width:100%;height:16px;border-radius:999px;background:#eee8ff;overflow:hidden;
+  }
+  .practice-progress-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
+    transition:width .3s ease;
+  }
+  .practice-text{
+    font-size:2rem;line-height:2;letter-spacing:1px;background:#f7f5ff;
+    padding:24px;border-radius:16px;margin-bottom:20px;white-space:pre-wrap;word-break:break-word;
+    font-family:'Quicksand','Segoe UI','Comic Sans MS',Arial,sans-serif;color:#6b6680;text-align:center;
+  }
+  .practice-text .ch.correct{color:#2e7d32;background:#e8f8ec;}
+  .practice-text .ch.incorrect{color:#fff;background:#e53935;border-radius:4px;}
+  .practice-text .ch.current{border-bottom:4px solid var(--pink);}
+  .practice-input{
+    width:100%;padding:16px 20px;font-size:1.8rem;border-radius:14px;border:3px solid var(--blue);
+    font-family:'Quicksand','Segoe UI','Comic Sans MS',Arial,sans-serif;outline:none;color:var(--dark);
+  }
+  .practice-input:focus{border-color:var(--pink);}
+  .practice-input:disabled{opacity:.6;}
+  .practice-stats{display:flex;justify-content:center;gap:34px;margin-top:20px;font-size:1.6rem;font-weight:700;color:var(--dark);flex-wrap:wrap;}
+  .practice-stats span{color:var(--pink);}
+  .practice-done-msg{
+    text-align:center;font-size:1.8rem;font-weight:800;color:var(--green);
+    margin-top:18px;display:none;line-height:1.6;background:#fff7e0;
+    border-radius:16px;padding:20px;border:2px dashed var(--yellow);
+  }
+  .practice-done-msg.show{display:block;}
+  .practice-done-msg .diamond-count{color:#00b8d9;font-size:2.1rem;}
+  .practice-actions{display:flex;justify-content:center;gap:16px;margin-top:24px;flex-wrap:wrap;}
+
+  .fw-burst{position:fixed;pointer-events:none;z-index:999;left:0;top:0;}
+  .fw-particle{
+    position:absolute;width:10px;height:10px;border-radius:50%;
+    animation:fw-fly .8s ease-out forwards;
+  }
+  @keyframes fw-fly{
+    0%{transform:translate(0,0) scale(1);opacity:1;}
+    100%{transform:translate(var(--tx),var(--ty)) scale(.3);opacity:0;}
+  }
+
+  .diamond-popup{
+    position:fixed;pointer-events:none;z-index:1000;font-weight:800;font-size:1.9rem;
+    animation:diamond-float 1s ease-out forwards;font-family:'Baloo 2','Comic Sans MS','Segoe UI',cursive;
+  }
+  .diamond-popup.plus{color:#00b8d9;}
+  .diamond-popup.minus{color:#e53935;}
+  @keyframes diamond-float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-70px);opacity:0;}
+  }
+
+  .ai-quiz-block{
+    margin-top:22px;padding-top:22px;border-top:2px dashed #e4e0f7;
+  }
+  .ai-quiz-block > h5{margin-bottom:14px;}
+  .ai-quiz-block .practice-progress-bar{margin-bottom:18px;}
+
+  .quiz-type-badge{
+    display:inline-block;background:var(--yellow);color:var(--dark);font-weight:800;
+    font-size:1.3rem;padding:6px 16px;border-radius:999px;margin-bottom:16px;
+  }
+  .quiz-question{
+    font-size:1.9rem;font-weight:700;color:var(--dark);margin-bottom:24px;
+    line-height:1.5;text-align:center;
+  }
+  .quiz-options{display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto;}
+  .quiz-options-tf{flex-direction:row;justify-content:center;flex-wrap:wrap;}
+  .quiz-options-task{align-items:center;}
+  .quiz-option-btn{
+    display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:14px;
+    border:3px solid #e4e0f7;background:#fff;font-size:1.55rem;font-weight:600;color:var(--dark);
+    cursor:pointer;text-align:left;transition:all .15s;
+    font-family:'Quicksand','Segoe UI','Comic Sans MS',Arial,sans-serif;
+  }
+  .quiz-option-btn:hover{border-color:var(--purple);}
+  .quiz-letter{
+    flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+    font-family:'Baloo 2','Comic Sans MS','Segoe UI',cursive;
+  }
+  .quiz-tf-btn{
+    padding:20px 30px;border-radius:16px;font-size:1.8rem;font-weight:800;cursor:pointer;
+    border:3px solid #e4e0f7;background:#fff;color:var(--dark);min-width:160px;
+    font-family:'Quicksand','Segoe UI','Comic Sans MS',Arial,sans-serif;
+  }
+  .quiz-tf-true:hover{border-color:#2e7d32;}
+  .quiz-tf-false:hover{border-color:#e53935;}
+  .quiz-option-btn.quiz-correct,
+  .quiz-tf-btn.quiz-correct,
+  .drag-zone.quiz-correct{background:#e8f8ec;border-color:#2e7d32;color:#2e7d32;border-style:solid;}
+  .quiz-option-btn.quiz-wrong,
+  .quiz-tf-btn.quiz-wrong,
+  .drag-zone.quiz-wrong{background:#fdeaea;border-color:#e53935;color:#e53935;border-style:solid;}
+  .drag-wrap{display:flex;flex-direction:column;align-items:center;gap:26px;}
+  .drag-chip{
+    padding:16px 28px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));
+    color:#fff;font-size:1.7rem;font-weight:800;cursor:grab;user-select:none;
+    box-shadow:0 6px 0 rgba(0,0,0,.15);font-family:'Baloo 2','Comic Sans MS','Segoe UI',cursive;
+  }
+  .drag-chip.dragging{opacity:.5;}
+  .drag-chip.selected{outline:4px dashed var(--pink);outline-offset:3px;}
+  .drag-zones{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
+  .drag-zone{
+    min-width:180px;padding:18px 20px;border-radius:14px;border:3px dashed #c9c2f2;
+    background:#f7f5ff;font-size:1.45rem;font-weight:600;color:var(--dark);text-align:center;
+    transition:all .15s;cursor:pointer;
+  }
+  .drag-zone.over{border-color:var(--purple);background:#eee8ff;}
+  .drag-hint{font-size:1.3rem;color:#6b6680;text-align:center;margin-top:-8px;}
+
+  .steps{
+    display:flex;justify-content:space-between;max-width:1000px;margin:0 auto;
+    gap:16px;flex-wrap:wrap;
+  }
+  .step{
+    flex:1;min-width:180px;text-align:center;background:var(--card);
+    border-radius:18px;padding:26px 18px;box-shadow:0 8px 20px rgba(120,100,200,.1);
+  }
+  .step .num{
+    width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-weight:700;font-family:'Baloo 2','Comic Sans MS','Segoe UI',cursive;
+  }
+  .step h4{font-size:1.6rem;margin-bottom:6px;}
+  .step p{font-size:1.5rem;color:#6b6680;line-height:1.6;}
+
+  .contact-card{
+    max-width:760px;margin:0 auto;background:linear-gradient(135deg,var(--pink),var(--purple));
+    border-radius:28px;padding:50px 40px;text-align:center;color:#fff;
+    box-shadow:0 18px 36px rgba(142,107,255,.3);
+  }
+  .contact-card h2{margin-bottom:12px;}
+  .contact-card p{opacity:.92;margin-bottom:26px;font-size:1.6rem;}
+  .contact-info{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:10px;}
+  .contact-info div{font-size:1.55rem;}
+  .contact-info b{display:block;font-size:1.6rem;margin-bottom:4px;}
+
+  footer{
+    text-align:center;padding:34px 6%;color:#8b87a0;font-size:1.45rem;
+  }
+  footer .brand{justify-content:center;margin-bottom:8px;color:var(--purple);font-size:1.6rem;}
+
+  ::selection{background:var(--pink);color:#fff;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">⌨️ TIN HỌC - LỚP 2</div>
+  <div class="nav-links">
+    <a href="#about">Giới thiệu</a>
+    <a href="#why">Vì sao học</a>
+    <a href="#lessons">Bài học</a>
+    <a href="#practice">Thực Hành</a>
+    <a href="#ai">Học AI</a>
+    <a href="#ai-practice">Bài Tập AI</a>
+    <a href="#contact">Liên hệ</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="badge">📘 Môn Tin học • Khối Lớp 2</span>
+  <h1>TIN HỌC <span>- LỚP 2</span></h1>
+  <p class="sub">Giáo viên hướng dẫn: <span class="school">Cô Hồng Diamond</span> — cùng các em khám phá bàn phím, luyện gõ 10 ngón và làm quen với Word, Paint.</p>
+  <div class="cta-row">
+    <a href="#lessons" class="btn btn-primary">Xem các bài học</a>
+    <a href="#about" class="btn btn-secondary">Về giáo viên hướng dẫn</a>
+  </div>
+  <div class="keyboard-strip">
+    <div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div>
+    <div class="key">T</div><div class="key">Y</div><div class="key">U</div><div class="key">I</div>
+    <div class="key">O</div><div class="key">P</div><div class="key">A</div><div class="key">S</div>
+    <div class="key">D</div><div class="key">F</div><div class="key">G</div><div class="key">H</div>
+    <div class="key">J</div><div class="key">K</div><div class="key">L</div>
+  </div>
+</header>
+
+<section id="about">
+  <h2 class="section-title">Giới thiệu</h2>
+  <p class="section-sub">Chương trình Tin học lớp 2 giúp học sinh làm quen với bàn phím và rèn kỹ năng gõ phím bằng 10 ngón tay ngay từ nhỏ.</p>
+  <div class="about-wrap">
+    <div class="avatar-block">
+      <div class="avatar-circle">👩‍🏫</div>
+      <h3>Cô Hồng Diamond</h3>
+      <p>Giáo viên hướng dẫn</p>
+      <p>Môn Tin học - Lớp 2</p>
+    </div>
+    <div class="about-card">
+      <h3>Mục tiêu môn học</h3>
+      <ul class="pill-list">
+        <li>Ngồi đúng tư thế trước máy tính và nhận biết các hàng phím trên bàn phím.</li>
+        <li>Đặt tay đúng vị trí ở hàng phím cơ sở, đúng nguyên tắc "ngón nào phím ấy".</li>
+        <li>Gõ thành thạo các phím ở hàng cơ sở, hàng trên, hàng dưới và hàng số.</li>
+        <li>Sử dụng thành thạo phím Shift, Caps Lock để gõ chữ hoa và ký hiệu trên bàn phím.</li>
+        <li>Luyện tập gõ 10 ngón nhanh và chính xác bằng phần mềm Rapid Typing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <h2 class="section-title">Vì sao phải tập gõ 10 ngón?</h2>
+  <p class="section-sub">Những lợi ích nhỏ nhưng rất quan trọng cho các em ngay từ những buổi học đầu tiên.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h4>Gõ nhanh hơn</h4>
+      <p>Gõ phím bằng 10 ngón giúp các em soạn thảo nhanh và chính xác hơn nhiều so với gõ bằng 1-2 ngón.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⏳</div>
+      <h4>Tiết kiệm thời gian</h4>
+      <p>Tiết kiệm được thời gian và công sức khi làm việc với máy tính, học tập hiệu quả hơn.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🪑</div>
+      <h4>Tư thế ngồi đúng</h4>
+      <p>Ngồi thẳng lưng, màn hình ngang tầm mắt, hai bàn tay thả lỏng đặt ngang bàn phím.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💪</div>
+      <h4>Kiên trì luyện tập</h4>
+      <p>Chỉ cần luyện tập đều đặn, không nản chí, các em sẽ gõ phím thành thạo rất nhanh.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lessons" class="lessons-bg">
+  <h2 class="section-title">Các bài học</h2>
+  <p class="section-sub">Bấm vào từng bài để xem nội dung chính và phần thực hành.</p>
+  <div class="lesson-list" id="lessonList"></div>
+</section>
+
+<section id="practice">
+  <h2 class="section-title">Thực Hành</h2>
+  <p class="section-sub">Bài 1-10 luyện gõ 10 ngón, Bài 11 là câu hỏi ôn tập. Làm đúng được Cô Hồng tặng kim cương, làm sai sẽ bị trừ kim cương!</p>
+  <div class="practice-wrap">
+    <div class="practice-tabs" id="practiceTabs"></div>
+    <div class="practice-stage">
+      <h3 class="practice-bai-title" id="practiceBaiTitle"></h3>
+      <div class="practice-progress">
+        <div class="practice-progress-info">
+          <span>Câu <b id="roundNow">1</b>/<b id="roundTotal">50</b></span>
+          <span>💎 Kim cương: <b id="diamondLive">0</b></span>
+        </div>
+        <div class="practice-progress-bar"><div class="practice-progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div id="typingMode">
+        <div class="practice-text" id="practiceText"></div>
+        <input type="text" id="practiceInput" class="practice-input" placeholder="Nhấp chuột vào đây rồi bắt đầu gõ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <div class="practice-stats">
+          <div>⏱️ <span id="statTime">0</span>s</div>
+          <div>🚀 <span id="statWpm">0</span> WPM</div>
+          <div>🎯 <span id="statAcc">100</span>% đúng</div>
+        </div>
+      </div>
+
+      <div id="quizMode" style="display:none;">
+        <div class="quiz-type-badge" id="quizTypeBadge"></div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+
+      <div class="practice-done-msg" id="practiceDone"></div>
+      <div class="practice-actions">
+        <button id="btnReset" class="btn btn-secondary" type="button">Làm lại từ đầu</button>
+        <button id="btnNewText" class="btn btn-primary" type="button">Bài tiếp theo ➜</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai" class="lessons-bg">
+  <h2 class="section-title">Học AI</h2>
+  <p class="section-sub">10 tiết học vui về Trí tuệ nhân tạo (AI) dành cho học sinh lớp 2, giải thích thật đơn giản kèm ví dụ gần gũi.</p>
+  <div class="lesson-list" id="aiList"></div>
+</section>
+
+<section id="ai-practice">
+  <h2 class="section-title">Bài Tập AI</h2>
+  <p class="section-sub">Làm bài tập ôn lại từng tiết Học AI. Làm đúng được Cô Hồng tặng kim cương, làm sai sẽ bị trừ kim cương!</p>
+  <div class="practice-wrap">
+    <div class="practice-tabs" id="aiPracticeTabs"></div>
+    <div class="practice-stage">
+      <h3 class="practice-bai-title" id="aiPracticeTitle"></h3>
+      <div class="practice-progress">
+        <div class="practice-progress-info">
+          <span>Câu <b id="aiRoundNow">1</b>/<b id="aiRoundTotal">16</b></span>
+          <span>💎 Kim cương: <b id="aiDiamondLive">0</b></span>
+        </div>
+        <div class="practice-progress-bar"><div class="practice-progress-fill" id="aiProgressFill"></div></div>
+      </div>
+      <div class="quiz-type-badge" id="aiQuizTypeBadge"></div>
+      <div class="quiz-question" id="aiQuizQuestion"></div>
+      <div class="quiz-options" id="aiQuizOptions"></div>
+      <div class="practice-done-msg" id="aiPracticeDone"></div>
+      <div class="practice-actions">
+        <button id="aiBtnReset" class="btn btn-secondary" type="button">Làm lại từ đầu</button>
+        <button id="aiBtnNext" class="btn btn-primary" type="button">Tiết tiếp theo ➜</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <h2 class="section-title">Quy trình luyện gõ 10 ngón</h2>
+  <p class="section-sub">Bốn bước đơn giản các em cần nhớ trong mỗi buổi thực hành.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h4>Ngồi đúng tư thế</h4><p>Lưng thẳng, mắt ngang màn hình, tay thả lỏng.</p></div>
+    <div class="step"><div class="num">2</div><h4>Đặt tay đúng phím</h4><p>Hàng cơ sở làm chuẩn: trái ASDF, phải JKL;</p></div>
+    <div class="step"><div class="num">3</div><h4>Ngón nào phím ấy</h4><p>Mỗi ngón chỉ gõ đúng những phím được quy định.</p></div>
+    <div class="step"><div class="num">4</div><h4>Luyện tập đều đặn</h4><p>Thực hành với Rapid Typing sau mỗi bài học.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-card">
+    <h2>Kết nối với giáo viên hướng dẫn</h2>
+    <p>Phụ huynh và học sinh có thể liên hệ để biết thêm thông tin về lớp học Tin học lớp 2.</p>
+    <div class="contact-info">
+      <div><b>👩‍🏫 Giáo viên hướng dẫn</b>Cô Hồng Diamond</div>
+      <div><b>📚 Môn học</b>Tin học</div>
+      <div><b>🎓 Khối lớp</b>Lớp 2</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand" style="display:flex;">⌨️ TIN HỌC - LỚP 2</div>
+  <p>Giáo viên hướng dẫn: Cô Hồng Diamond</p>
+</footer>
+
+<script>
+const lessons = [
+  {
+    num: 1,
+    title: "Vì sao phải tập gõ 10 ngón",
+    tag: "Lý thuyết",
+    tomTat: ["Gõ 10 ngón giúp em nhanh hơn.", "Luyện tập đều đặn, không nản chí."],
+    content: {
+      "Lợi ích": [
+        "Gõ nhanh và chính xác hơn.",
+        "Tiết kiệm được thời gian và công sức."
+      ],
+      "Cần làm": [
+        "Phải luyện tập nhiều và không được nản chí."
+      ],
+      "Nhắc lại": [
+        "Tư thế ngồi đúng: ngồi thẳng, màn hình ngang tầm mắt, hai bàn tay thả lỏng đặt ngang bàn phím.",
+        "Bàn phím gồm: hàng phím số, hàng phím trên, hàng phím cơ sở, hàng phím dưới và phím cách.",
+        "Cách đặt tay: lấy hàng cơ sở làm chuẩn, ngón nào phím ấy."
+      ],
+      "Thực hành": [
+        "Khởi động phần mềm Word và soạn thảo đoạn thơ: “Công cha như núi Thái Sơn / Nghĩa mẹ như nước trong nguồn chảy ra / Một lòng thờ mẹ kính cha / Cho tròn chữ hiếu mới là đạo con”."
+      ]
+    }
+  },
+  {
+    num: 2,
+    title: "Cách đặt tay gõ 10 ngón",
+    tag: "Lý thuyết",
+    tomTat: ["Tay trái đặt ở hàng ASDF.", "Tay phải đặt ở hàng JKL."],
+    content: {
+      "Tay trái (hàng cơ sở)": [
+        "Ngón trỏ đặt lên phím F",
+        "Ngón giữa đặt lên phím D",
+        "Ngón áp út đặt lên phím S",
+        "Ngón út đặt lên phím A"
+      ],
+      "Tay phải (hàng cơ sở)": [
+        "Ngón trỏ đặt lên phím J",
+        "Ngón giữa đặt lên phím K",
+        "Ngón áp út đặt lên phím L",
+        "Ngón út đặt lên phím ;"
+      ],
+      "Ghi nhớ": ["Hai ngón cái đặt lên phím Dấu cách."],
+      "Thực hành": [
+        "Mở chương trình Rapid Typing và chọn tập gõ hàng phím cơ sở.",
+        "Gõ đúng ngón tay theo quy định — mỗi phím có một màu cho một ngón tay."
+      ]
+    }
+  },
+  {
+    num: 3,
+    title: "Tập gõ các phím ở hàng cơ sở",
+    tag: "Thực hành",
+    tomTat: ["Mỗi ngón chỉ gõ đúng phím mình.", "Gõ xong đưa tay về chỗ cũ."],
+    content: {
+      "Đặt tay đúng vị trí": [
+        "Giống Bài 2: tay trái ASDF, tay phải JKL;"
+      ],
+      "Cách gõ": [
+        "Mỗi ngón tay chỉ gõ một phím như đã đặt tay.",
+        "Riêng hai ngón trỏ gõ thêm 1 phím đứng trước nó: trỏ trái gõ thêm phím G, trỏ phải gõ thêm phím H.",
+        "Sau khi gõ xong phải đưa ngón tay trở về F và J."
+      ],
+      "Thực hành": [
+        "Mở Rapid Typing, chọn tập gõ hàng phím cơ sở, gõ đúng ngón tay theo quy định."
+      ]
+    }
+  },
+  {
+    num: 4,
+    title: "Tập gõ các phím ở hàng phím trên",
+    tag: "Thực hành",
+    tomTat: ["Đưa tay lên gõ hàng phím trên.", "Gõ xong đưa tay về chỗ cũ."],
+    content: {
+      "Tay trái": [
+        "Ngón trỏ đưa lên phím R, T",
+        "Ngón giữa đưa lên phím E",
+        "Ngón áp út đưa lên phím W",
+        "Ngón út đưa lên phím Q"
+      ],
+      "Tay phải": [
+        "Ngón trỏ đưa lên phím U, Y",
+        "Ngón giữa đưa lên phím I",
+        "Ngón áp út đưa lên phím O",
+        "Ngón út đặt lên phím P"
+      ],
+      "Ghi nhớ": ["Hai ngón cái gõ phím Dấu cách."],
+      "Thực hành": ["Mở Rapid Typing, chọn tập gõ hàng phím trên, gõ đúng ngón tay theo quy định."]
+    }
+  },
+  {
+    num: 5,
+    title: "Tập gõ các phím ở hàng phím dưới",
+    tag: "Thực hành",
+    tomTat: ["Đưa tay xuống gõ hàng phím dưới.", "Gõ xong đưa tay về chỗ cũ."],
+    content: {
+      "Tay trái": [
+        "Ngón trỏ đưa xuống phím V, B",
+        "Ngón giữa đưa xuống phím C",
+        "Ngón áp út đưa xuống phím X",
+        "Ngón út đưa xuống phím Z"
+      ],
+      "Tay phải": [
+        "Ngón trỏ đưa xuống phím N, M",
+        "Ngón giữa đưa xuống phím <, ,",
+        "Ngón áp út đưa xuống phím >, .",
+        "Ngón út đặt xuống phím ?/"
+      ],
+      "Ghi nhớ": ["Hai ngón cái gõ phím Dấu cách."],
+      "Thực hành": ["Mở Rapid Typing, chọn tập gõ hàng phím dưới, gõ đúng ngón tay theo quy định."]
+    }
+  },
+  {
+    num: 6,
+    title: "Tập gõ các phím ở hàng phím số",
+    tag: "Thực hành",
+    tomTat: ["Đưa tay lên gõ hàng phím số.", "Mỗi ngón chỉ gõ đúng số mình."],
+    content: {
+      "Tay trái": [
+        "Ngón trỏ đưa lên phím 4, 5",
+        "Ngón giữa đưa lên phím 3",
+        "Ngón áp út đưa lên phím 2",
+        "Ngón út đưa lên phím 1"
+      ],
+      "Tay phải": [
+        "Ngón trỏ đưa lên phím 6, 7",
+        "Ngón giữa đưa lên phím 8",
+        "Ngón áp út đưa lên phím 9",
+        "Ngón út đặt lên phím 0"
+      ],
+      "Ghi nhớ": ["Hai ngón cái gõ phím Dấu cách."],
+      "Thực hành": ["Mở Rapid Typing, chọn tập gõ hàng phím số, gõ đúng ngón tay theo quy định."]
+    }
+  },
+  {
+    num: 7,
+    title: "Phím Shift và Caps Lock",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Giữ Shift hoặc Caps Lock gõ hoa.", "Backspace xóa trái, Delete xóa phải."],
+    content: {
+      "Gõ chữ hoa - Cách 1": ["Nhấn phím Caps Lock để đèn Caps Lock sáng lên."],
+      "Gõ chữ hoa - Cách 2": ["Nhấn giữ phím Shift và gõ phím chữ sẽ được chữ hoa tương ứng."],
+      "Gõ ký hiệu trên của bàn phím": [
+        "Một số phím có 2 ký hiệu: ký hiệu trên và ký hiệu dưới.",
+        "Bình thường gõ các phím này ta được ký hiệu dưới.",
+        "Nhấn giữ Shift và gõ những phím này ta được ký hiệu trên. Ví dụ: giữ Shift gõ số 1 sẽ được dấu !"
+      ],
+      "Sửa lỗi gõ sai": [
+        "Phím Backspace: xóa chữ bên trái con trỏ.",
+        "Phím Delete: xóa chữ bên phải con trỏ."
+      ],
+      "Thực hành": [
+        "Gõ các từ theo mẫu.",
+        "Viết hoa chữ cái đầu các từ.",
+        "Tập gõ không dấu một đoạn thơ.",
+        "Tập gõ các phép tính."
+      ]
+    }
+  },
+  {
+    num: 8,
+    title: "TH: Sử dụng phím Shift để gõ ký tự trên",
+    tag: "Thực hành",
+    tomTat: ["Giữ Shift để gõ ký hiệu trên.", "Luyện gõ hết ký hiệu bàn phím."],
+    content: {
+      "Ôn lại": [
+        "Một số phím có 2 ký hiệu: ký hiệu trên và ký hiệu dưới.",
+        "Giữ Shift và gõ những phím này để được ký hiệu trên. Ví dụ: giữ Shift gõ số 1 được dấu !"
+      ],
+      "Thực hành": [
+        "Sử dụng phím Shift để gõ ra tất cả các ký hiệu trên của bàn phím.",
+        "Mẫu: ~ ! @ # $ % ^ & * ( ) _ + { } | : “ < > ?"
+      ]
+    }
+  },
+  {
+    num: 9,
+    title: "TH: Sử dụng phím Shift, Caps Lock để gõ IN HOA",
+    tag: "Thực hành",
+    tomTat: ["Dùng Caps Lock hoặc Shift gõ HOA.", "Luyện gõ đúng, đều tay mỗi ngày."],
+    content: {
+      "Cách 1": ["Nhấn phím Caps Lock để đèn Caps Lock sáng lên."],
+      "Cách 2": ["Nhấn giữ phím Shift và gõ phím chữ sẽ được chữ hoa tương ứng."],
+      "Thực hành": [
+        "Gõ các từ theo mẫu.",
+        "Viết hoa chữ cái đầu các từ.",
+        "Tập gõ không dấu một đoạn thơ.",
+        "Tập gõ các phép tính."
+      ]
+    }
+  },
+  {
+    num: 10,
+    title: "TH: Xóa ký tự trước và sau con trỏ soạn thảo",
+    tag: "Thực hành",
+    tomTat: ["Backspace xóa chữ bên trái con trỏ.", "Delete xóa chữ bên phải con trỏ."],
+    content: {
+      "Sửa lỗi gõ sai": [
+        "Phím Backspace: xóa chữ bên trái con trỏ.",
+        "Phím Delete: xóa chữ bên phải con trỏ."
+      ],
+      "Thực hành": [
+        "Gõ đoạn văn bản mẫu và thực hiện xóa trước, xóa sau bằng cách đặt con trỏ soạn thảo tại vị trí yêu cầu.",
+        "Đoạn mẫu: “Thỏ và Rùa, vào lúc này đã trở thành bạn khá thân và chúng cùng nhau suy nghĩ. Cả hai nhận thấy cuộc đua lần trước có thể được tiến hành tốt hơn rất nhiều!”"
+      ]
+    }
+  },
+  {
+    num: 11,
+    title: "Làm quen với Microsoft Word",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Word giúp em soạn thảo văn bản.", "Mở Word bằng Start hoặc Search."],
+    content: {
+      "Cách mở Word": [
+        "Cách 1: Tại màn hình Desktop, nháy đúp chuột vào biểu tượng Microsoft Word.",
+        "Cách 2: Nháy nút Start → Microsoft Office → Microsoft Word.",
+        "Cách 3: Nháy nút Search → gõ tìm Microsoft Word."
+      ],
+      "Thực hành": [
+        "Gõ đoạn văn bản mẫu và thực hiện xóa trước, xóa sau bằng cách đặt con trỏ soạn thảo tại vị trí yêu cầu."
+      ]
+    }
+  },
+  {
+    num: 12,
+    title: "Luyện gõ các chữ Tiếng Việt",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Gõ Telex để ra chữ có dấu.", "Ví dụ: dd thành đ, aw thành ă."],
+    content: {
+      "Gõ chữ thường kiểu Telex": [
+        "aa → â, aw → ă, ee → ê, oo → ô, ow → ơ, uw → ư, dd → đ.",
+        "Ví dụ: để gõ “đêm trăng”, gõ: dd + ee + m + tr + aw + ng."
+      ],
+      "Gõ chữ hoa kiểu Telex": [
+        "AA → Â, AW → Ă, EE → Ê, OO → Ô, OW → Ơ, UW → Ư, DD → Đ.",
+        "Ví dụ: để gõ “MƯA XUÂN”, gõ: M + UW + A + X + U + AA + N."
+      ],
+      "Thực hành": [
+        "Mở Word và tập soạn các chữ cái theo 2 kiểu gõ đã học."
+      ]
+    }
+  },
+  {
+    num: 13,
+    title: "Thay đổi cỡ chữ, font chữ",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Chọn văn bản rồi đổi font chữ.", "Đổi trước hoặc sau khi gõ chữ."],
+    content: {
+      "Mục tiêu": ["Chọn văn bản, thay đổi font chữ, thay đổi cỡ chữ."],
+      "Chọn văn bản": [
+        "Bước 1: Đưa con trỏ chuột đến trước chữ đầu tiên của đoạn văn bản.",
+        "Bước 2: Kéo thả chuột từ chữ đầu tiên đến chữ cuối cùng của đoạn văn bản cần chọn."
+      ],
+      "Cách thay đổi": [
+        "Cách 1: Chọn phông chữ, cỡ chữ rồi gõ nội dung văn bản.",
+        "Cách 2: Gõ nội dung văn bản, chọn phần văn bản cần đổi rồi chọn phông chữ, cỡ chữ tại thẻ Home."
+      ],
+      "Thực hành": [
+        "Gõ một câu tiếng Việt với phông Arial, cỡ chữ 17.",
+        "Gõ một câu tiếng Việt với phông Times New Roman, cỡ chữ 14.",
+        "Gõ một câu tiếng Việt với phông Tahoma, cỡ chữ 12."
+      ]
+    }
+  },
+  {
+    num: 14,
+    title: "Thay đổi cỡ chữ, font chữ (tiếp theo)",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Kéo chuột để chọn đoạn văn bản.", "Sau đó chọn phông chữ, cỡ chữ."],
+    content: {
+      "Ôn tập": [
+        "Chọn văn bản, xác định nút lệnh chọn phông chữ và cỡ chữ trong thẻ Home của Word."
+      ],
+      "Các bước thay đổi phông chữ, cỡ chữ": [
+        "Bước 1: Đưa con trỏ chuột đến trước chữ đầu tiên của đoạn văn bản.",
+        "Bước 2: Kéo thả chuột từ chữ đầu tiên đến chữ cuối cùng của đoạn văn bản cần chọn.",
+        "Bước 3: Chọn phông chữ và cỡ chữ mong muốn."
+      ],
+      "Thực hành": [
+        "Gõ một câu tiếng Việt với phông Arial, cỡ chữ 17.",
+        "Gõ một câu tiếng Việt với phông Times New Roman, cỡ chữ 14.",
+        "Gõ một câu tiếng Việt với phông Tahoma, cỡ chữ 12.",
+        "Soạn văn bản theo mẫu cho trước."
+      ]
+    }
+  },
+  {
+    num: 15,
+    title: "Thay đổi màu chữ",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Bôi đen văn bản, chọn Font Color.", "Chọn màu mình thích, đẹp và rõ."],
+    content: {
+      "Mục tiêu": ["Chọn văn bản, thay đổi màu chữ, thực hành."],
+      "Các bước đổi màu chữ": [
+        "Bước 1: Bôi đen văn bản muốn đổi màu chữ.",
+        "Bước 2: Chọn Home, tại dải lệnh Font chọn Font Color rồi nháy chọn màu mong muốn."
+      ],
+      "Thực hành": [
+        "Gõ một câu tiếng Việt với phông Arial, cỡ chữ 17, màu xanh lá.",
+        "Gõ một câu tiếng Việt với phông Times New Roman, cỡ chữ 14, màu vàng.",
+        "Gõ một câu tiếng Việt với phông Tahoma, cỡ chữ 12, màu đỏ.",
+        "Soạn văn bản theo mẫu cho trước."
+      ]
+    }
+  },
+  {
+    num: 16,
+    title: "Trình bày chữ đậm, chữ nghiêng, chữ gạch chân",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Nháy Đậm, Nghiêng, Gạch chân cho chữ.", "Nháy lại để về chữ thường."],
+    content: {
+      "Trình bày chữ đậm": [
+        "Chọn phần văn bản muốn trình bày rồi nháy nút Bold (đậm)."
+      ],
+      "Trình bày chữ nghiêng": [
+        "Chọn phần văn bản muốn trình bày rồi nháy nút Italic (nghiêng)."
+      ],
+      "Trình bày chữ gạch chân": [
+        "Chọn phần văn bản muốn trình bày rồi nháy nút Underline (gạch chân)."
+      ],
+      "Chú ý": [
+        "Nếu không chọn văn bản mà nháy nút đậm/nghiêng/gạch chân, chữ gõ vào từ vị trí con trỏ sẽ mang định dạng đó.",
+        "Nếu chọn văn bản đã đậm/nghiêng/gạch chân rồi nháy lại nút tương ứng, văn bản sẽ trở về chữ thường."
+      ],
+      "Thực hành": [
+        "Gõ bài thơ “Bông hoa mừng cô” và trình bày chữ đậm, nghiêng, gạch chân theo mẫu."
+      ]
+    }
+  },
+  {
+    num: 17,
+    title: "Căn vị trí văn bản (căn lề)",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Có 4 kiểu căn lề khác nhau.", "Chọn đoạn văn rồi căn lề."],
+    content: {
+      "Các kiểu căn lề": ["Căn trái, căn giữa, căn phải, căn đều hai bên."],
+      "Cách căn lề bằng nút lệnh": [
+        "Bước 1: Chọn đoạn văn bản cần căn lề.",
+        "Bước 2: Nháy chuột lên một trong bốn nút lệnh căn lề."
+      ],
+      "Cách căn lề bằng bàn phím": [
+        "Ctrl + L: căn trái",
+        "Ctrl + E: căn giữa",
+        "Ctrl + R: căn phải",
+        "Ctrl + J: căn đều hai bên"
+      ],
+      "Chú ý": ["Có thể căn lề trước hoặc sau khi gõ nội dung đoạn văn bản."]
+    }
+  },
+  {
+    num: 18,
+    title: "Chèn chữ nghệ thuật WordArt",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Chọn Insert rồi chọn WordArt đẹp.", "Đổi kiểu chữ bằng Text Effects."],
+    content: {
+      "Cách chèn WordArt": [
+        "Cách 1: Chọn Insert → WordArt → chọn một kiểu chữ trong danh sách rồi gõ văn bản vào hộp thoại.",
+        "Cách 2: Gõ văn bản trước, bôi đen văn bản rồi thực hiện tương tự Cách 1."
+      ],
+      "Công cụ Text Effects": [
+        "Chọn đối tượng WordArt → Shape Format → Text Effects → Transform để chọn hiệu ứng chữ như lượn sóng, vòng tròn…"
+      ],
+      "Thực hành": [
+        "Bài tập: tạo WordArt cho dòng chữ “Viet Anh School 2 - Giáo dục từ trái tim đến trái tim”."
+      ]
+    }
+  },
+  {
+    num: 19,
+    title: "Tô màu hình cho trước (Paint)",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Chọn công cụ Tô màu rồi tô.", "Tô nhầm thì nháy nút quay lại."],
+    content: {
+      "Mục tiêu": [
+        "Khởi động phần mềm Paint và làm quen với màn hình Paint.",
+        "Biết cách chọn màu vẽ, màu nền và tô màu cho một hình vẽ."
+      ],
+      "Màn hình Paint": ["Gồm: Trang vẽ, Hộp công cụ, Hộp màu (ở phía trên bên phải màn hình)."],
+      "Chọn màu": [
+        "Color 1 là màu vẽ, Color 2 là màu nền.",
+        "Chọn Color 1 rồi nháy vào một ô màu để chọn màu vẽ.",
+        "Chọn Color 2 rồi nháy vào một ô màu để chọn màu nền."
+      ],
+      "Các bước tô màu": [
+        "Bước 1: Chọn công cụ Tô màu.",
+        "Bước 2: Chọn màu vẽ để tô.",
+        "Bước 3: Nháy chuột lên vùng muốn tô màu.",
+        "Chú ý: nếu tô nhầm, nhấn nút quay lại (Undo) để lấy lại hình trước đó và tô lại."
+      ]
+    }
+  },
+  {
+    num: 20,
+    title: "Vẽ và tô màu hình vẽ (tô màu bằng màu nền)",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Chuột trái tô vẽ, phải tô nền.", "Tô nhầm thì bấm Ctrl Z."],
+    content: {
+      "Chọn màu": [
+        "Nháy nút trái chuột lên một ô màu để chọn màu vẽ.",
+        "Nháy nút phải chuột lên một ô màu để chọn màu nền."
+      ],
+      "So sánh 2 cách tô màu": [
+        "Giống nhau: đều dùng công cụ Tô màu để tô một hình vẽ.",
+        "Khác nhau: tô bằng màu vẽ dùng nút trái chuột, tô bằng màu nền dùng nút phải chuột."
+      ],
+      "Chú ý": [
+        "Nếu tô nhầm, nhấn giữ Ctrl và gõ phím Z (hoặc Edit → Undo) để lấy lại hình trước đó và tô lại."
+      ],
+      "Thực hành": [
+        "Mở các tệp hình cho trước và dùng nút phải chuột để tô màu bằng màu nền."
+      ]
+    }
+  },
+  {
+    num: 21,
+    title: "Công cụ vẽ đường thẳng",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Chọn công cụ, kéo chuột để vẽ.", "Giữ Shift để vẽ ngang, dọc chuẩn."],
+    content: {
+      "Các bước vẽ đường thẳng": [
+        "Bước 1: Chọn công cụ vẽ đường thẳng.",
+        "Bước 2: Chọn màu vẽ.",
+        "Bước 3: Chọn nét vẽ.",
+        "Bước 4: Kéo thả chuột từ điểm bắt đầu đến điểm kết thúc."
+      ],
+      "Chú ý": [
+        "Muốn vẽ đoạn nằm ngang hoặc thẳng đứng, nhấn giữ phím Shift trong khi kéo thả chuột."
+      ],
+      "Thực hành": [
+        "Vẽ hình tam giác bằng cách vẽ 3 đoạn thẳng nối với nhau."
+      ]
+    }
+  },
+  {
+    num: 22,
+    title: "Tẩy, xóa hình",
+    tag: "Lý thuyết + Thực hành",
+    tomTat: ["Dùng công cụ Tẩy để xóa hình.", "Chọn vùng rồi nhấn Delete để xóa."],
+    content: {
+      "Tẩy một vùng trên hình": [
+        "Chọn công cụ Tẩy.",
+        "Chọn kích thước tẩy.",
+        "Nháy hoặc kéo thả chuột để tẩy."
+      ],
+      "Chọn một phần hình vẽ": [
+        "Công cụ Chọn: kéo thả chuột từ một góc của vùng cần chọn đến góc đối diện.",
+        "Công cụ Chọn tự do: kéo thả chuột bao quanh vùng cần chọn, càng sát biên càng tốt."
+      ],
+      "Xóa một vùng trên hình": [
+        "Dùng công cụ Chọn hoặc Chọn tự do để chọn vùng cần xóa, sau đó nhấn phím Delete để xóa."
+      ],
+      "Thực hành": [
+        "Dùng công cụ Tẩy và công cụ Chọn để chỉnh sửa hình theo mẫu.",
+        "Xóa các đối tượng theo yêu cầu trong hình mẫu."
+      ]
+    }
+  }
+];
+
+const list = document.getElementById('lessonList');
+lessons.forEach((lesson, idx) => {
+  const item = document.createElement('div');
+  item.className = 'lesson-item';
+
+  const sections = Object.entries(lesson.content).map(([heading, lines]) => `
+    <div>
+      <h5>${heading}</h5>
+      <ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+
+  const numStr = String(lesson.num);
+  const numClass = numStr.length > 2 ? 'lesson-num wide' : 'lesson-num';
+  const tomTatHtml = lesson.tomTat.map(l => `<li>${l}</li>`).join('');
+
+  item.innerHTML = `
+    <div class="lesson-head" data-idx="${idx}">
+      <div class="${numClass}">${lesson.num}</div>
+      <h4>Bài ${lesson.num}: ${lesson.title}<span class="tag">${lesson.tag}</span></h4>
+      <div class="lesson-toggle">+</div>
+    </div>
+    <div class="lesson-body">
+      <div class="grid2">${sections}</div>
+      <div class="lesson-summary">
+        <span class="label">✏️ Ghi nhớ (chép vào tập)</span>
+        <ul>${tomTatHtml}</ul>
+      </div>
+    </div>
+  `;
+  list.appendChild(item);
+});
+
+list.addEventListener('click', (e) => {
+  const head = e.target.closest('.lesson-head');
+  if (!head) return;
+  const item = head.parentElement;
+  const body = item.querySelector('.lesson-body');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.lesson-item.open').forEach(el => {
+    el.classList.remove('open');
+    el.querySelector('.lesson-body').style.maxHeight = null;
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+});
+
+/* ===== THỰC HÀNH: Bài 1-10 luyện gõ 10 ngón, Bài 11-22 câu hỏi ôn tập ===== */
+const TOTAL_ROUNDS = 50;
+const TOTAL_QUIZ_STEPS = 16;
+
+const practiceSets = {
+  1: { title: "Bài 1", subtitle: "Vì sao phải tập gõ 10 ngón", mode: "bank", bank: [
+    "gõ nhanh và chính xác hơn", "tiết kiệm thời gian và công sức",
+    "công cha như núi thái sơn", "nghĩa mẹ như nước trong nguồn chảy ra",
+    "một lòng thờ mẹ kính cha", "cho tròn chữ hiếu mới là đạo con",
+    "ngồi thẳng lưng khi gõ phím", "hai bàn tay thả lỏng trên bàn phím"
+  ]},
+  2: { title: "Bài 2", subtitle: "Cách đặt tay gõ 10 ngón", mode: "row", keys: "asdfjkl;".split("") },
+  3: { title: "Bài 3", subtitle: "Tập gõ hàng phím cơ sở", mode: "row", keys: "asdfghjkl;".split("") },
+  4: { title: "Bài 4", subtitle: "Tập gõ hàng phím trên", mode: "row", keys: "qwertyuiop".split("") },
+  5: { title: "Bài 5", subtitle: "Tập gõ hàng phím dưới", mode: "row", keys: "zxcvbnm,./".split("") },
+  6: { title: "Bài 6", subtitle: "Tập gõ hàng phím số", mode: "row", keys: "1234567890".split("") },
+  7: { title: "Bài 7", subtitle: "Phím Shift và Caps Lock", mode: "bank", bank: [
+    "Bé Lan Đi Học", "IN HOA CHỮ IN HOA", "Caps Lock Bật Sáng",
+    "Shift Giữ Để Gõ Hoa", "Trường Việt Anh", "Cô Hồng Diamond",
+    "Backspace Xóa Bên Trái", "Delete Xóa Bên Phải"
+  ]},
+  8: { title: "Bài 8", subtitle: "Sử dụng Shift gõ ký tự trên", mode: "bank", bank: [
+    "! @ # $ %", "^ & * ( )", "1! 2@ 3#", "4$ 5% 6^", "7& 8* 9(", "0) - _ + ="
+  ]},
+  9: { title: "Bài 9", subtitle: "Shift, Caps Lock gõ IN HOA", mode: "bank", bank: [
+    "EM YÊU TRƯỜNG EM", "HỌC VUI CHƠI KHỎE", "VIỆT NAM MẾN YÊU",
+    "CHÀO BUỔI SÁNG", "GÕ MƯỜI NGÓN THẬT GIỎI", "TRƯỜNG VIỆT ANH HAI"
+  ]},
+  10: { title: "Bài 10", subtitle: "Xóa ký tự trước và sau con trỏ", mode: "bank", bank: [
+    "thỏ và rùa là đôi bạn thân", "cuộc đua lần trước rất vui",
+    "em xóa chữ sai bằng backspace", "em xóa chữ sai bằng delete",
+    "sửa lỗi gõ sai thật nhanh"
+  ]}
+};
+
+const quizSets = {
+  11: {
+    title: "Bài 11", subtitle: "Làm quen với Microsoft Word",
+    mcq: [
+      { q: "Giả sử em có cụm từ \"Họ|c\" với con trỏ soạn thảo đứng ngay sau chữ 'ọ' và trước chữ 'c'. Muốn xóa chữ 'ọ' em phải nhấn phím nào?", options: ["Backspace", "Delete", "Enter", "Spacebar"], answerIndex: 0 },
+      { q: "Con trỏ soạn thảo nằm giữa hai chữ \"v|à\". Nếu em ấn phím Delete thì điều gì sẽ xảy ra?", options: ["Xóa chữ \"v\" đứng bên trái con trỏ", "Xóa chữ \"à\" đứng bên phải con trỏ", "Xóa cả hai chữ \"v\" và \"à\"", "Không xóa chữ nào"], answerIndex: 1 },
+      { q: "Phím nào dùng để xóa ký tự bên TRÁI con trỏ soạn thảo?", options: ["Backspace", "Delete", "Enter", "Spacebar"], answerIndex: 0 },
+      { q: "Phím nào dùng để xóa ký tự bên PHẢI con trỏ soạn thảo?", options: ["Delete", "Backspace", "Enter", "Spacebar"], answerIndex: 0 },
+      { q: "Cách 2 để mở Word: nháy chọn nút nào trước, rồi đến Microsoft Office, rồi Microsoft Word?", options: ["Start", "Close", "Taskbar", "Search"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Phím Backspace và phím Delete có chức năng xóa ký tự hoàn toàn giống hệt nhau.", answer: false },
+      { statement: "Muốn mở Word trên màn hình Desktop, em cần nháy đúp chuột vào biểu tượng phần mềm Word.", answer: true },
+      { statement: "Khi con trỏ soạn thảo đứng giữa hai chữ \"A|B\", nếu nhấn phím Delete thì chữ \"A\" sẽ bị xóa.", answer: false },
+      { statement: "Có thể tìm và mở phần mềm Word bằng cách gõ từ khóa \"Word\" vào ô Search ở thanh Taskbar.", answer: true },
+      { statement: "Nút Start nằm ở góc trái phía dưới màn hình.", answer: true }
+    ],
+    drag: [
+      { label: "Biểu tượng Microsoft Word", zones: [{ text: "Nháy đúp chuột vào biểu tượng này trên Desktop để mở Word", correct: true }, { text: "Gõ từ khóa vào ô Search để mở", correct: false }, { text: "Phím dùng để xóa ký tự gõ sai", correct: false }] },
+      { label: "Nút Start", zones: [{ text: "Nháy chọn rồi vào Microsoft Office để mở Word", correct: true }, { text: "Dùng để xóa chữ gõ sai", correct: false }, { text: "Biểu tượng đặt trên màn hình Desktop", correct: false }] },
+      { label: "Ô tìm kiếm (Search)", zones: [{ text: "Gõ từ khóa \"Word\" để tìm và mở phần mềm", correct: true }, { text: "Nơi đặt biểu tượng Word", correct: false }, { text: "Phím dùng để xóa ký tự", correct: false }] },
+      { label: "Phím Backspace & Delete", zones: [{ text: "Dùng để xóa ký tự gõ sai khi soạn thảo", correct: true }, { text: "Dùng để mở phần mềm Word", correct: false }, { text: "Dùng để tìm kiếm chương trình", correct: false }] },
+      { label: "Microsoft Office", zones: [{ text: "Thư mục cần chọn sau khi nhấn Start", correct: true }, { text: "Tên phần mềm vẽ tranh", correct: false }, { text: "Một loại phím tắt trên bàn phím", correct: false }] }
+    ],
+    task: "Tình huống: Bạn An gõ nhầm thành \"Thỏọ và Rùa...\", con trỏ soạn thảo đang đứng ngay sau chữ 'ọ' thừa. Em hãy mở Word, gõ thử câu này rồi thực hành xóa chữ 'ọ' thừa bằng đúng phím đã học. Xong rồi bấm nút bên dưới nhé!"
+  },
+  12: {
+    title: "Bài 12", subtitle: "Luyện gõ các chữ Tiếng Việt",
+    mcq: [
+      { q: "Muốn gõ chữ \"â\" theo kiểu Telex, em gõ tổ hợp nào?", options: ["aa", "aw", "ee", "oo"], answerIndex: 0 },
+      { q: "Muốn gõ chữ \"ư\" theo kiểu Telex, em gõ tổ hợp nào?", options: ["uw", "ow", "ee", "dd"], answerIndex: 0 },
+      { q: "Muốn gõ chữ \"đ\" theo kiểu Telex, em gõ tổ hợp nào?", options: ["dd", "oo", "aw", "uw"], answerIndex: 0 },
+      { q: "Muốn gõ chữ \"ơ\" theo kiểu Telex, em gõ tổ hợp nào?", options: ["ow", "oo", "aw", "ee"], answerIndex: 0 },
+      { q: "Muốn gõ chữ hoa \"Đ\", em gõ tổ hợp nào?", options: ["DD", "dd", "Dd", "dD"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Gõ \"aw\" theo kiểu Telex sẽ cho ra chữ \"ă\".", answer: true },
+      { statement: "Gõ \"oo\" theo kiểu Telex sẽ cho ra chữ \"ơ\".", answer: false },
+      { statement: "Gõ \"ee\" theo kiểu Telex sẽ cho ra chữ \"ê\".", answer: true },
+      { statement: "Để gõ chữ \"đêm trăng\", em gõ: dd + ee + m + tr + aw + ng.", answer: true },
+      { statement: "Kiểu gõ chữ hoa hoàn toàn giống kiểu gõ chữ thường, không cần viết hoa các chữ cái trong tổ hợp.", answer: false }
+    ],
+    drag: [
+      { label: "aa", zones: [{ text: "â", correct: true }, { text: "ê", correct: false }, { text: "ư", correct: false }] },
+      { label: "aw", zones: [{ text: "ă", correct: true }, { text: "ơ", correct: false }, { text: "đ", correct: false }] },
+      { label: "ee", zones: [{ text: "ê", correct: true }, { text: "â", correct: false }, { text: "ô", correct: false }] },
+      { label: "oo", zones: [{ text: "ô", correct: true }, { text: "ơ", correct: false }, { text: "ư", correct: false }] },
+      { label: "dd", zones: [{ text: "đ", correct: true }, { text: "d", correct: false }, { text: "t", correct: false }] }
+    ],
+    task: "Em hãy mở Word và gõ câu \"đêm trăng mưa xuân\" bằng kiểu gõ Telex đã học (dd, aw, uw...). Gõ xong rồi bấm nút bên dưới nhé!"
+  },
+  13: {
+    title: "Bài 13", subtitle: "Thay đổi cỡ chữ, font chữ",
+    mcq: [
+      { q: "Muốn thay đổi font chữ cho đoạn văn đã gõ, trước tiên em cần làm gì?", options: ["Chọn (bôi đen) đoạn văn bản đó", "Nhấn phím Enter", "Tắt máy tính", "Mở Paint"], answerIndex: 0 },
+      { q: "Nút chọn phông chữ và cỡ chữ nằm ở thẻ nào trong Word?", options: ["Home", "Insert", "Page Layout", "View"], answerIndex: 0 },
+      { q: "Cách chọn văn bản bằng chuột là gì?", options: ["Kéo thả chuột từ chữ đầu đến chữ cuối cần chọn", "Nháy đúp vào biểu tượng Word", "Nhấn phím Delete", "Gõ chữ in hoa"], answerIndex: 0 },
+      { q: "Có mấy cách để thay đổi phông chữ, cỡ chữ theo bài học?", options: ["2", "1", "3", "4"], answerIndex: 0 },
+      { q: "Nếu muốn cả đoạn văn có cùng một cỡ chữ ngay từ đầu, em nên làm gì?", options: ["Chọn cỡ chữ trước rồi mới gõ nội dung", "Gõ xong rồi tắt máy", "Không cần làm gì cả", "Chỉ cần nhấn Enter"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Có thể thay đổi phông chữ và cỡ chữ trước khi gõ nội dung văn bản.", answer: true },
+      { statement: "Có thể thay đổi phông chữ và cỡ chữ sau khi đã gõ xong nội dung văn bản.", answer: true },
+      { statement: "Muốn đổi font cho một đoạn đã gõ, không cần chọn (bôi đen) đoạn đó trước.", answer: false },
+      { statement: "Nút chọn cỡ chữ và nút chọn phông chữ đều nằm ở thẻ Home.", answer: true },
+      { statement: "Kéo thả chuột để chọn văn bản luôn phải bắt đầu từ chữ cuối cùng.", answer: false }
+    ],
+    drag: [
+      { label: "Bước 1", zones: [{ text: "Đưa con trỏ chuột đến trước chữ đầu tiên", correct: true }, { text: "Chọn phông chữ", correct: false }, { text: "Gõ nội dung", correct: false }] },
+      { label: "Bước 2", zones: [{ text: "Kéo thả chuột đến chữ cuối cùng cần chọn", correct: true }, { text: "Tắt máy tính", correct: false }, { text: "Mở Paint", correct: false }] },
+      { label: "Bước 3", zones: [{ text: "Chọn phông chữ và cỡ chữ mong muốn", correct: true }, { text: "Nhấn Enter", correct: false }, { text: "Xóa văn bản", correct: false }] },
+      { label: "Thẻ Home", zones: [{ text: "Nơi chứa nút chọn phông chữ, cỡ chữ", correct: true }, { text: "Nơi chèn hình ảnh", correct: false }, { text: "Nơi lưu file", correct: false }] },
+      { label: "Kéo thả chuột", zones: [{ text: "Cách chọn (bôi đen) văn bản", correct: true }, { text: "Cách xóa văn bản", correct: false }, { text: "Cách mở Word", correct: false }] }
+    ],
+    task: "Em hãy mở Word, gõ một câu tiếng Việt bất kỳ rồi đổi sang phông Arial, cỡ chữ 17. Xong rồi bấm nút bên dưới nhé!"
+  },
+  14: {
+    title: "Bài 14", subtitle: "Thay đổi cỡ chữ, font chữ (tiếp theo)",
+    mcq: [
+      { q: "Bước 1 trong 3 bước thay đổi phông chữ, cỡ chữ là gì?", options: ["Đưa con trỏ chuột đến trước chữ đầu tiên", "Chọn phông chữ", "Gõ nội dung", "Tắt máy"], answerIndex: 0 },
+      { q: "Bước 3 trong 3 bước thay đổi phông chữ, cỡ chữ là gì?", options: ["Chọn phông chữ và cỡ chữ mong muốn", "Đưa con trỏ chuột", "Kéo thả chuột", "Nhấn Delete"], answerIndex: 0 },
+      { q: "Theo bài học, phông Times New Roman được luyện tập với cỡ chữ nào?", options: ["14", "17", "12", "20"], answerIndex: 0 },
+      { q: "Theo bài học, phông Tahoma được luyện tập với cỡ chữ nào?", options: ["12", "14", "17", "10"], answerIndex: 0 },
+      { q: "Theo bài học, phông Arial được luyện tập với cỡ chữ nào?", options: ["17", "12", "14", "16"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Ba bước thay đổi phông chữ, cỡ chữ gồm: đưa con trỏ, kéo thả chọn văn bản, rồi chọn phông/cỡ chữ.", answer: true },
+      { statement: "Không cần kéo thả chuột thì vẫn chọn được đoạn văn bản.", answer: false },
+      { statement: "Phông Times New Roman cỡ 14 là một trong các mẫu bài học yêu cầu luyện tập.", answer: true },
+      { statement: "Có thể soạn một văn bản với nhiều phông chữ khác nhau trong cùng một trang.", answer: true },
+      { statement: "Cỡ chữ chỉ có thể gõ số, không thể chọn từ danh sách có sẵn.", answer: false }
+    ],
+    drag: [
+      { label: "Arial", zones: [{ text: "Cỡ chữ 17", correct: true }, { text: "Cỡ chữ 14", correct: false }, { text: "Cỡ chữ 12", correct: false }] },
+      { label: "Times New Roman", zones: [{ text: "Cỡ chữ 14", correct: true }, { text: "Cỡ chữ 17", correct: false }, { text: "Cỡ chữ 12", correct: false }] },
+      { label: "Tahoma", zones: [{ text: "Cỡ chữ 12", correct: true }, { text: "Cỡ chữ 17", correct: false }, { text: "Cỡ chữ 14", correct: false }] },
+      { label: "Bước 2", zones: [{ text: "Kéo thả chuột chọn văn bản", correct: true }, { text: "Gõ nội dung", correct: false }, { text: "Tắt máy", correct: false }] },
+      { label: "Thẻ Home", zones: [{ text: "Chứa nút chọn phông chữ và cỡ chữ", correct: true }, { text: "Chứa nút chèn ảnh", correct: false }, { text: "Chứa nút lưu file", correct: false }] }
+    ],
+    task: "Em hãy mở Word, soạn 3 câu tiếng Việt lần lượt với: Arial cỡ 17, Times New Roman cỡ 14, Tahoma cỡ 12. Xong rồi bấm nút bên dưới nhé!"
+  },
+  15: {
+    title: "Bài 15", subtitle: "Thay đổi màu chữ",
+    mcq: [
+      { q: "Muốn đổi màu chữ, đầu tiên em cần làm gì?", options: ["Bôi đen (chọn) văn bản muốn đổi màu", "Tắt máy tính", "Mở Paint", "Nhấn Enter"], answerIndex: 0 },
+      { q: "Nút Font Color nằm ở thẻ nào?", options: ["Home", "Insert", "View", "Design"], answerIndex: 0 },
+      { q: "Nút Font Color nằm trong dải lệnh nào của thẻ Home?", options: ["Font", "Paragraph", "Styles", "Editing"], answerIndex: 0 },
+      { q: "Sau khi bôi đen văn bản, em nháy chọn nút nào để đổi màu chữ?", options: ["Font Color", "Bold", "Underline", "Undo"], answerIndex: 0 },
+      { q: "Có thể đổi màu chữ cho phần nào của văn bản?", options: ["Một phần văn bản đã bôi đen", "Toàn bộ máy tính", "Chỉ tiêu đề trang web", "Không đổi được"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Muốn đổi màu chữ, em phải bôi đen đoạn văn bản cần đổi trước.", answer: true },
+      { statement: "Nút Font Color nằm ở thẻ Insert.", answer: false },
+      { statement: "Có thể chọn nhiều màu chữ khác nhau cho các đoạn văn bản khác nhau trong cùng một trang.", answer: true },
+      { statement: "Nút Font Color nằm trong dải lệnh Font của thẻ Home.", answer: true },
+      { statement: "Sau khi đổi màu chữ một lần, không thể đổi lại màu khác được nữa.", answer: false }
+    ],
+    drag: [
+      { label: "Bước 1", zones: [{ text: "Bôi đen văn bản muốn đổi màu", correct: true }, { text: "Nháy Font Color", correct: false }, { text: "Tắt máy", correct: false }] },
+      { label: "Bước 2", zones: [{ text: "Chọn Home, nháy Font Color rồi chọn màu", correct: true }, { text: "Bôi đen văn bản", correct: false }, { text: "Mở Paint", correct: false }] },
+      { label: "Thẻ Home", zones: [{ text: "Nơi chứa nút Font Color", correct: true }, { text: "Nơi chèn ảnh", correct: false }, { text: "Nơi lưu file", correct: false }] },
+      { label: "Dải lệnh Font", zones: [{ text: "Chứa nút Font Color", correct: true }, { text: "Chứa nút căn lề", correct: false }, { text: "Chứa nút chèn bảng", correct: false }] },
+      { label: "Bôi đen văn bản", zones: [{ text: "Thao tác cần làm trước khi đổi màu chữ", correct: true }, { text: "Thao tác xóa văn bản", correct: false }, { text: "Thao tác lưu file", correct: false }] }
+    ],
+    task: "Em hãy mở Word, gõ một câu tiếng Việt rồi đổi màu chữ thành màu em thích bằng nút Font Color. Xong rồi bấm nút bên dưới nhé!"
+  },
+  16: {
+    title: "Bài 16", subtitle: "Chữ đậm, chữ nghiêng, chữ gạch chân",
+    mcq: [
+      { q: "Muốn chữ in đậm, em nháy nút nào?", options: ["Bold", "Italic", "Underline", "Font Color"], answerIndex: 0 },
+      { q: "Muốn chữ in nghiêng, em nháy nút nào?", options: ["Italic", "Bold", "Underline", "Font Color"], answerIndex: 0 },
+      { q: "Muốn chữ có gạch chân, em nháy nút nào?", options: ["Underline", "Bold", "Italic", "Font Color"], answerIndex: 0 },
+      { q: "Nếu không bôi đen văn bản mà nháy nút Bold trước khi gõ thì điều gì xảy ra?", options: ["Chữ gõ vào từ đó sẽ được in đậm", "Không có gì xảy ra", "Máy tính bị tắt", "Văn bản bị xóa"], answerIndex: 0 },
+      { q: "Nếu bôi đen văn bản đã in đậm rồi nháy lại nút Bold thì điều gì xảy ra?", options: ["Văn bản trở về chữ thường", "Văn bản bị xóa", "Máy tính khởi động lại", "Không có gì xảy ra"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Nút Bold dùng để làm chữ nghiêng.", answer: false },
+      { statement: "Nút Italic dùng để làm chữ nghiêng.", answer: true },
+      { statement: "Nút Underline dùng để gạch chân chữ.", answer: true },
+      { statement: "Có thể áp dụng cả 3 kiểu (đậm, nghiêng, gạch chân) cùng lúc cho một đoạn văn bản.", answer: true },
+      { statement: "Nháy lại nút đã bật (ví dụ Bold) trên văn bản đang đậm sẽ không thay đổi gì.", answer: false }
+    ],
+    drag: [
+      { label: "Bold", zones: [{ text: "Làm chữ in đậm", correct: true }, { text: "Làm chữ nghiêng", correct: false }, { text: "Gạch chân chữ", correct: false }] },
+      { label: "Italic", zones: [{ text: "Làm chữ in nghiêng", correct: true }, { text: "Làm chữ đậm", correct: false }, { text: "Gạch chân chữ", correct: false }] },
+      { label: "Underline", zones: [{ text: "Gạch chân chữ", correct: true }, { text: "Làm chữ đậm", correct: false }, { text: "Làm chữ nghiêng", correct: false }] },
+      { label: "Bôi đen rồi nháy nút đã bật", zones: [{ text: "Văn bản trở về chữ thường", correct: true }, { text: "Văn bản bị xóa", correct: false }, { text: "Máy tính tắt", correct: false }] },
+      { label: "Nháy nút trước khi gõ (không bôi đen)", zones: [{ text: "Chữ gõ vào từ đó mang định dạng đó", correct: true }, { text: "Không ảnh hưởng gì", correct: false }, { text: "Xóa toàn bộ văn bản", correct: false }] }
+    ],
+    task: "Em hãy mở Word, gõ bài thơ \"Bông hoa mừng cô\" rồi trình bày chữ đậm, nghiêng, gạch chân theo ý thích. Xong rồi bấm nút bên dưới nhé!"
+  },
+  17: {
+    title: "Bài 17", subtitle: "Căn vị trí văn bản (căn lề)",
+    mcq: [
+      { q: "Có mấy kiểu căn lề văn bản được học?", options: ["4", "2", "3", "5"], answerIndex: 0 },
+      { q: "Phím tắt để căn giữa văn bản là gì?", options: ["Ctrl + E", "Ctrl + L", "Ctrl + R", "Ctrl + J"], answerIndex: 0 },
+      { q: "Phím tắt để căn trái văn bản là gì?", options: ["Ctrl + L", "Ctrl + E", "Ctrl + R", "Ctrl + J"], answerIndex: 0 },
+      { q: "Phím tắt để căn phải văn bản là gì?", options: ["Ctrl + R", "Ctrl + L", "Ctrl + E", "Ctrl + J"], answerIndex: 0 },
+      { q: "Phím tắt để căn đều hai bên là gì?", options: ["Ctrl + J", "Ctrl + L", "Ctrl + E", "Ctrl + R"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Có thể căn lề đoạn văn bản trước hoặc sau khi gõ nội dung.", answer: true },
+      { statement: "Muốn căn lề, em không cần chọn đoạn văn bản trước.", answer: false },
+      { statement: "Ctrl + L dùng để căn giữa văn bản.", answer: false },
+      { statement: "Có 4 kiểu căn lề: trái, giữa, phải, đều hai bên.", answer: true },
+      { statement: "Có thể căn lề bằng cả nút lệnh và bằng phím tắt trên bàn phím.", answer: true }
+    ],
+    drag: [
+      { label: "Ctrl + L", zones: [{ text: "Căn trái", correct: true }, { text: "Căn giữa", correct: false }, { text: "Căn phải", correct: false }] },
+      { label: "Ctrl + E", zones: [{ text: "Căn giữa", correct: true }, { text: "Căn trái", correct: false }, { text: "Căn đều hai bên", correct: false }] },
+      { label: "Ctrl + R", zones: [{ text: "Căn phải", correct: true }, { text: "Căn trái", correct: false }, { text: "Căn giữa", correct: false }] },
+      { label: "Ctrl + J", zones: [{ text: "Căn đều hai bên", correct: true }, { text: "Căn phải", correct: false }, { text: "Căn giữa", correct: false }] },
+      { label: "Bước 1 khi căn lề bằng nút lệnh", zones: [{ text: "Chọn đoạn văn bản cần căn lề", correct: true }, { text: "Nháy nút căn lề", correct: false }, { text: "Tắt máy tính", correct: false }] }
+    ],
+    task: "Em hãy mở Word, gõ một đoạn văn ngắn rồi căn giữa đoạn văn bằng phím tắt Ctrl + E. Xong rồi bấm nút bên dưới nhé!"
+  },
+  18: {
+    title: "Bài 18", subtitle: "Chèn chữ nghệ thuật WordArt",
+    mcq: [
+      { q: "Muốn chèn WordArt, em vào thẻ nào?", options: ["Insert", "Home", "View", "Design"], answerIndex: 0 },
+      { q: "Công cụ nào dùng để tạo hiệu ứng chữ như lượn sóng, vòng tròn cho WordArt?", options: ["Text Effects", "Font Color", "Bold", "Underline"], answerIndex: 0 },
+      { q: "Text Effects nằm ở thẻ nào sau khi chọn đối tượng WordArt?", options: ["Shape Format", "Home", "Insert", "View"], answerIndex: 0 },
+      { q: "Cách 1 để chèn WordArt là gì?", options: ["Chọn Insert → WordArt → chọn kiểu chữ → gõ văn bản", "Gõ văn bản trước rồi mới mở Word", "Nháy Font Color", "Nháy Bold"], answerIndex: 0 },
+      { q: "Ở Cách 2, em cần làm gì trước khi chèn WordArt?", options: ["Gõ văn bản trước rồi bôi đen", "Tắt máy tính", "Mở Paint", "Không cần làm gì"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "WordArt được chèn từ thẻ Insert.", answer: true },
+      { statement: "Có thể đổi kiểu hiệu ứng chữ WordArt (như lượn sóng, vòng tròn) bằng công cụ Text Effects.", answer: true },
+      { statement: "Chỉ có duy nhất một cách để chèn WordArt vào văn bản.", answer: false },
+      { statement: "Có thể gõ văn bản trước, sau đó bôi đen rồi mới chèn WordArt (Cách 2).", answer: true },
+      { statement: "WordArt chỉ dùng được với chữ số, không dùng được với chữ cái.", answer: false }
+    ],
+    drag: [
+      { label: "Insert", zones: [{ text: "Thẻ chứa nút chèn WordArt", correct: true }, { text: "Thẻ chứa nút Font Color", correct: false }, { text: "Thẻ chứa nút lưu file", correct: false }] },
+      { label: "WordArt", zones: [{ text: "Chữ nghệ thuật trang trí", correct: true }, { text: "Công cụ vẽ hình", correct: false }, { text: "Công cụ xóa chữ", correct: false }] },
+      { label: "Text Effects", zones: [{ text: "Tạo hiệu ứng chữ như lượn sóng, vòng tròn", correct: true }, { text: "Đổi màu nền trang", correct: false }, { text: "Xóa văn bản", correct: false }] },
+      { label: "Shape Format", zones: [{ text: "Thẻ chứa công cụ Text Effects khi chọn WordArt", correct: true }, { text: "Thẻ chứa nút căn lề", correct: false }, { text: "Thẻ chứa nút chèn bảng", correct: false }] },
+      { label: "Cách 1 chèn WordArt", zones: [{ text: "Chọn Insert → WordArt → chọn kiểu → gõ văn bản", correct: true }, { text: "Gõ văn bản trước rồi bôi đen", correct: false }, { text: "Nháy Font Color", correct: false }] }
+    ],
+    task: "Em hãy mở Word và tạo WordArt cho dòng chữ \"Viet Anh School 2\". Xong rồi bấm nút bên dưới nhé!"
+  },
+  19: {
+    title: "Bài 19", subtitle: "Tô màu hình cho trước (Paint)",
+    mcq: [
+      { q: "Trong Paint, Color 1 dùng để làm gì?", options: ["Chọn màu vẽ", "Chọn màu nền", "Xóa hình", "Lưu file"], answerIndex: 0 },
+      { q: "Trong Paint, Color 2 dùng để làm gì?", options: ["Chọn màu nền", "Chọn màu vẽ", "Xóa hình", "Mở file"], answerIndex: 0 },
+      { q: "Bước đầu tiên để tô màu một hình trong Paint là gì?", options: ["Chọn công cụ Tô màu", "Chọn màu vẽ", "Nháy vào hình", "Lưu file"], answerIndex: 0 },
+      { q: "Nếu tô nhầm màu, em nên làm gì?", options: ["Nhấn nút quay lại (Undo)", "Tắt máy tính", "Đóng chương trình không lưu", "Mở Word"], answerIndex: 0 },
+      { q: "Màn hình Paint gồm những phần nào?", options: ["Trang vẽ, Hộp công cụ, Hộp màu", "Chỉ có Trang vẽ", "Chỉ có Hộp màu", "Không có phần nào cố định"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Color 1 là màu vẽ, Color 2 là màu nền.", answer: true },
+      { statement: "Muốn tô màu, không cần chọn công cụ Tô màu trước.", answer: false },
+      { statement: "Nếu tô nhầm, có thể dùng Undo để lấy lại hình trước đó.", answer: true },
+      { statement: "Hộp màu trong Paint nằm ở phía trên bên phải màn hình.", answer: true },
+      { statement: "Paint không có công cụ tô màu, chỉ có công cụ vẽ đường thẳng.", answer: false }
+    ],
+    drag: [
+      { label: "Color 1", zones: [{ text: "Màu vẽ", correct: true }, { text: "Màu nền", correct: false }, { text: "Công cụ xóa", correct: false }] },
+      { label: "Color 2", zones: [{ text: "Màu nền", correct: true }, { text: "Màu vẽ", correct: false }, { text: "Công cụ chọn", correct: false }] },
+      { label: "Công cụ Tô màu", zones: [{ text: "Dùng để tô màu cho hình vẽ", correct: true }, { text: "Dùng để vẽ đường thẳng", correct: false }, { text: "Dùng để xóa hình", correct: false }] },
+      { label: "Undo", zones: [{ text: "Lấy lại hình trước đó khi tô nhầm", correct: true }, { text: "Lưu file", correct: false }, { text: "Mở file mới", correct: false }] },
+      { label: "Hộp màu", zones: [{ text: "Nơi chọn màu vẽ và màu nền", correct: true }, { text: "Nơi vẽ hình", correct: false }, { text: "Nơi chọn công cụ", correct: false }] }
+    ],
+    task: "Em hãy mở Paint, chọn công cụ Tô màu và tô màu cho một hình vẽ có sẵn. Xong rồi bấm nút bên dưới nhé!"
+  },
+  20: {
+    title: "Bài 20", subtitle: "Vẽ và tô màu hình vẽ (tô màu bằng màu nền)",
+    mcq: [
+      { q: "Muốn chọn màu vẽ, em nháy nút nào của chuột lên ô màu?", options: ["Nút trái", "Nút phải", "Nút giữa", "Nút cuộn"], answerIndex: 0 },
+      { q: "Muốn chọn màu nền, em nháy nút nào của chuột lên ô màu?", options: ["Nút phải", "Nút trái", "Nút giữa", "Nút cuộn"], answerIndex: 0 },
+      { q: "Muốn tô một hình bằng màu nền, em dùng nút chuột nào để tô?", options: ["Nút phải", "Nút trái", "Nút giữa", "Nút cuộn"], answerIndex: 0 },
+      { q: "Tổ hợp phím nào dùng để hoàn tác (Undo) khi tô nhầm màu?", options: ["Ctrl + Z", "Ctrl + C", "Ctrl + V", "Ctrl + X"], answerIndex: 0 },
+      { q: "Điểm khác nhau giữa tô bằng màu vẽ và tô bằng màu nền là gì?", options: ["Dùng nút chuột khác nhau (trái/phải)", "Dùng công cụ khác nhau hoàn toàn", "Một cái tô được, một cái không tô được", "Không có gì khác nhau"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Nháy nút trái chuột lên ô màu để chọn màu vẽ.", answer: true },
+      { statement: "Nháy nút phải chuột lên ô màu để chọn màu nền.", answer: true },
+      { statement: "Tô bằng màu vẽ và tô bằng màu nền dùng chung một công cụ Tô màu.", answer: true },
+      { statement: "Ctrl + Z dùng để lưu file lại.", answer: false },
+      { statement: "Khi tô nhầm, không có cách nào để sửa lại.", answer: false }
+    ],
+    drag: [
+      { label: "Nút trái chuột", zones: [{ text: "Chọn màu vẽ / tô bằng màu vẽ", correct: true }, { text: "Chọn màu nền", correct: false }, { text: "Xóa hình", correct: false }] },
+      { label: "Nút phải chuột", zones: [{ text: "Chọn màu nền / tô bằng màu nền", correct: true }, { text: "Chọn màu vẽ", correct: false }, { text: "Lưu file", correct: false }] },
+      { label: "Ctrl + Z", zones: [{ text: "Hoàn tác (Undo) khi tô nhầm", correct: true }, { text: "Lưu file", correct: false }, { text: "Mở file mới", correct: false }] },
+      { label: "Công cụ Tô màu", zones: [{ text: "Dùng chung cho cả tô màu vẽ và màu nền", correct: true }, { text: "Chỉ dùng để vẽ đường thẳng", correct: false }, { text: "Chỉ dùng để xóa", correct: false }] },
+      { label: "Edit → Undo", zones: [{ text: "Cách khác để hoàn tác khi tô nhầm", correct: true }, { text: "Cách để tô màu", correct: false }, { text: "Cách để lưu file", correct: false }] }
+    ],
+    task: "Em hãy mở Paint, dùng nút phải chuột để tô một hình bằng màu nền. Xong rồi bấm nút bên dưới nhé!"
+  },
+  21: {
+    title: "Bài 21", subtitle: "Công cụ vẽ đường thẳng",
+    mcq: [
+      { q: "Bước đầu tiên khi vẽ đường thẳng trong Paint là gì?", options: ["Chọn công cụ vẽ đường thẳng", "Chọn màu vẽ", "Chọn nét vẽ", "Kéo thả chuột"], answerIndex: 0 },
+      { q: "Muốn vẽ đoạn thẳng nằm ngang hoặc thẳng đứng thật chuẩn, em cần giữ phím nào khi kéo chuột?", options: ["Shift", "Ctrl", "Alt", "Tab"], answerIndex: 0 },
+      { q: "Có mấy bước để vẽ một đường thẳng theo bài học?", options: ["4", "2", "3", "5"], answerIndex: 0 },
+      { q: "Sau khi chọn công cụ vẽ đường thẳng, bước tiếp theo là gì?", options: ["Chọn màu vẽ", "Kéo thả chuột", "Chọn nét vẽ", "Giữ Shift"], answerIndex: 0 },
+      { q: "Muốn vẽ hình tam giác trong Paint, em cần làm gì?", options: ["Vẽ 3 đoạn thẳng nối với nhau", "Vẽ 1 đường tròn", "Chỉ cần tô màu", "Dùng công cụ Tẩy"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Có 4 bước để vẽ một đường thẳng: chọn công cụ, chọn màu, chọn nét, kéo thả chuột.", answer: true },
+      { statement: "Giữ phím Shift khi kéo chuột giúp vẽ đường ngang hoặc dọc thật thẳng.", answer: true },
+      { statement: "Không thể chọn nét vẽ khác nhau cho đường thẳng.", answer: false },
+      { statement: "Hình tam giác được vẽ bằng cách nối 3 đoạn thẳng lại với nhau.", answer: true },
+      { statement: "Phím Ctrl dùng để vẽ đường thẳng ngang hoặc dọc chuẩn.", answer: false }
+    ],
+    drag: [
+      { label: "Bước 1", zones: [{ text: "Chọn công cụ vẽ đường thẳng", correct: true }, { text: "Chọn màu vẽ", correct: false }, { text: "Kéo thả chuột", correct: false }] },
+      { label: "Bước 2", zones: [{ text: "Chọn màu vẽ", correct: true }, { text: "Chọn công cụ", correct: false }, { text: "Chọn nét vẽ", correct: false }] },
+      { label: "Bước 3", zones: [{ text: "Chọn nét vẽ", correct: true }, { text: "Chọn màu vẽ", correct: false }, { text: "Kéo thả chuột", correct: false }] },
+      { label: "Bước 4", zones: [{ text: "Kéo thả chuột từ điểm đầu đến điểm cuối", correct: true }, { text: "Chọn công cụ", correct: false }, { text: "Chọn màu vẽ", correct: false }] },
+      { label: "Giữ phím Shift", zones: [{ text: "Vẽ đường ngang hoặc thẳng đứng chuẩn", correct: true }, { text: "Xóa đường vừa vẽ", correct: false }, { text: "Đổi màu đường vẽ", correct: false }] }
+    ],
+    task: "Em hãy mở Paint và vẽ một hình tam giác bằng công cụ vẽ đường thẳng (vẽ 3 đoạn thẳng nối nhau). Xong rồi bấm nút bên dưới nhé!"
+  },
+  22: {
+    title: "Bài 22", subtitle: "Tẩy, xóa hình",
+    mcq: [
+      { q: "Muốn xóa một vùng nhỏ trên hình vẽ bằng cách \"tẩy dần\", em dùng công cụ nào?", options: ["Công cụ Tẩy", "Công cụ Chọn", "Công cụ Tô màu", "Công cụ vẽ đường thẳng"], answerIndex: 0 },
+      { q: "Muốn xóa nhanh cả một vùng đã chọn, sau khi chọn vùng em nhấn phím nào?", options: ["Delete", "Enter", "Shift", "Ctrl"], answerIndex: 0 },
+      { q: "Công cụ nào dùng để chọn một vùng hình chữ nhật?", options: ["Công cụ Chọn", "Công cụ Tẩy", "Công cụ Tô màu", "Công cụ vẽ đường thẳng"], answerIndex: 0 },
+      { q: "Công cụ nào dùng để chọn một vùng có hình dạng bất kỳ, bám sát biên?", options: ["Công cụ Chọn tự do", "Công cụ Chọn", "Công cụ Tẩy", "Công cụ Tô màu"], answerIndex: 0 },
+      { q: "Trước khi tẩy, em cần làm gì?", options: ["Chọn kích thước tẩy", "Chọn màu nền", "Lưu file", "Tắt máy tính"], answerIndex: 0 }
+    ],
+    tf: [
+      { statement: "Công cụ Tẩy dùng để xóa từng vùng nhỏ trên hình vẽ.", answer: true },
+      { statement: "Sau khi chọn vùng bằng công cụ Chọn, nhấn Delete sẽ xóa vùng đó.", answer: true },
+      { statement: "Công cụ Chọn tự do dùng để chọn vùng hình chữ nhật chuẩn.", answer: false },
+      { statement: "Trước khi tẩy, cần chọn kích thước tẩy phù hợp.", answer: true },
+      { statement: "Công cụ Tẩy và công cụ Chọn là một, không khác nhau.", answer: false }
+    ],
+    drag: [
+      { label: "Công cụ Tẩy", zones: [{ text: "Xóa từng vùng nhỏ trên hình vẽ", correct: true }, { text: "Chọn vùng hình chữ nhật", correct: false }, { text: "Tô màu cho hình", correct: false }] },
+      { label: "Công cụ Chọn", zones: [{ text: "Chọn một vùng hình chữ nhật", correct: true }, { text: "Xóa từng vùng nhỏ", correct: false }, { text: "Vẽ đường thẳng", correct: false }] },
+      { label: "Công cụ Chọn tự do", zones: [{ text: "Chọn vùng có hình dạng bất kỳ, bám sát biên", correct: true }, { text: "Xóa từng vùng nhỏ", correct: false }, { text: "Tô màu cho hình", correct: false }] },
+      { label: "Phím Delete", zones: [{ text: "Xóa vùng đã được chọn", correct: true }, { text: "Chọn vùng cần xóa", correct: false }, { text: "Tô màu cho hình", correct: false }] },
+      { label: "Chọn kích thước tẩy", zones: [{ text: "Việc cần làm trước khi tẩy", correct: true }, { text: "Việc cần làm sau khi tẩy", correct: false }, { text: "Không cần làm", correct: false }] }
+    ],
+    task: "Em hãy mở Paint, dùng công cụ Chọn để chọn một vùng trên hình rồi nhấn Delete để xóa. Xong rồi bấm nút bên dưới nhé!"
+  }
+};
+
+const baiIndex = {};
+Object.keys(practiceSets).forEach(k => { baiIndex[k] = practiceSets[k].title; });
+Object.keys(quizSets).forEach(k => { baiIndex[k] = quizSets[k].title; });
+const TOTAL_BAI = Object.keys(baiIndex).length;
+
+let currentBai = 1;
+let currentMode = "typing";
+let currentText = "";
+let roundIndex = 0;
+let mistakeRounds = 0;
+let diamonds = 0;
+let completedCorrect = 0;
+let completedTotal = 0;
+let sessionStartTime = null;
+let timerInterval = null;
+
+function makeRound(baiId) {
+  const set = practiceSets[baiId];
+  if (set.mode === "row") {
+    const wordsCount = 1 + Math.floor(Math.random() * 2);
+    const words = [];
+    for (let w = 0; w < wordsCount; w++) {
+      const len = 4 + Math.floor(Math.random() * 4);
+      let word = "";
+      for (let i = 0; i < len; i++) word += set.keys[Math.floor(Math.random() * set.keys.length)];
+      words.push(word);
+    }
+    return words.join(" ");
+  }
+  return set.bank[Math.floor(Math.random() * set.bank.length)];
+}
+
+function getStepTotal() {
+  return currentMode === "typing" ? TOTAL_ROUNDS : TOTAL_QUIZ_STEPS;
+}
+
+function getBaiMeta(baiId) {
+  return baiId <= 10 ? practiceSets[baiId] : quizSets[baiId];
+}
+
+function getCelebrationAnchor() {
+  return currentMode === "typing" ? document.getElementById("practiceText") : document.getElementById("quizQuestion");
+}
+
+function renderTabs() {
+  const wrap = document.getElementById("practiceTabs");
+  if (!wrap) return;
+  const ids = Object.keys(baiIndex).map(Number).sort((a, b) => a - b);
+  wrap.innerHTML = ids.map(id => `
+    <button type="button" class="practice-tab${id === currentBai ? " active" : ""}" data-cat="${id}">${baiIndex[id]}</button>
+  `).join("");
+}
+
+function renderText() {
+  const box = document.getElementById("practiceText");
+  box.innerHTML = currentText.split("").map((ch, i) => `<span class="ch" data-i="${i}">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+  const input = document.getElementById("practiceInput");
+  input.value = "";
+  input.disabled = false;
+  const firstCh = box.querySelector('.ch[data-i="0"]');
+  if (firstCh) firstCh.classList.add("current");
+}
+
+function updateProgressUI() {
+  const meta = getBaiMeta(currentBai);
+  const total = getStepTotal();
+  document.getElementById("practiceBaiTitle").textContent = `${meta.title} — ${meta.subtitle}`;
+  document.getElementById("roundNow").textContent = Math.min(roundIndex + 1, total);
+  document.getElementById("roundTotal").textContent = total;
+  const diamondEl = document.getElementById("diamondLive");
+  diamondEl.textContent = diamonds;
+  diamondEl.classList.add("pulse");
+  setTimeout(() => diamondEl.classList.remove("pulse"), 200);
+  document.getElementById("progressFill").style.width = Math.round((roundIndex / total) * 100) + "%";
+}
+
+function resetStats() {
+  sessionStartTime = null;
+  clearInterval(timerInterval);
+  document.getElementById("statTime").textContent = "0";
+  document.getElementById("statWpm").textContent = "0";
+  document.getElementById("statAcc").textContent = "100";
+}
+
+function startRound() {
+  currentText = makeRound(currentBai);
+  renderText();
+  updateProgressUI();
+}
+
+function loadBai(baiId) {
+  currentBai = baiId;
+  currentMode = baiId <= 10 ? "typing" : "quiz";
+  roundIndex = 0;
+  mistakeRounds = 0;
+  diamonds = 0;
+  completedCorrect = 0;
+  completedTotal = 0;
+  renderTabs();
+  document.getElementById("practiceDone").classList.remove("show");
+  document.getElementById("practiceDone").innerHTML = "";
+  document.getElementById("typingMode").style.display = currentMode === "typing" ? "" : "none";
+  document.getElementById("quizMode").style.display = currentMode === "quiz" ? "" : "none";
+  if (currentMode === "typing") {
+    resetStats();
+    startRound();
+  } else {
+    renderQuizStep();
+  }
+}
+
+/* ===== Bài 11-22: câu hỏi trắc nghiệm, đúng/sai, kéo thả, thực hành ===== */
+function renderQuizStep() {
+  const set = quizSets[currentBai];
+  const idx = roundIndex;
+  const badge = document.getElementById("quizTypeBadge");
+  const questionEl = document.getElementById("quizQuestion");
+  const optionsEl = document.getElementById("quizOptions");
+  optionsEl.className = "quiz-options";
+  optionsEl.innerHTML = "";
+  updateProgressUI();
+
+  if (idx < 5) {
+    const q = set.mcq[idx];
+    badge.textContent = `Trắc nghiệm — Câu ${idx + 1}/5`;
+    questionEl.textContent = q.q;
+    const letters = ["A", "B", "C", "D"];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-option-btn";
+      btn.innerHTML = `<span class="quiz-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener("click", () => {
+        const isCorrect = i === q.answerIndex;
+        handleQuizAnswer(isCorrect, btn);
+        if (!isCorrect) optionsEl.children[q.answerIndex].classList.add("quiz-correct");
+      });
+      optionsEl.appendChild(btn);
+    });
+  } else if (idx < 10) {
+    const t = set.tf[idx - 5];
+    badge.textContent = `Đúng hay Sai — Câu ${idx - 5 + 1}/5`;
+    questionEl.textContent = t.statement;
+    optionsEl.classList.add("quiz-options-tf");
+    const btnTrue = document.createElement("button");
+    btnTrue.type = "button";
+    btnTrue.className = "quiz-tf-btn quiz-tf-true";
+    btnTrue.textContent = "✅ Đúng";
+    const btnFalse = document.createElement("button");
+    btnFalse.type = "button";
+    btnFalse.className = "quiz-tf-btn quiz-tf-false";
+    btnFalse.textContent = "❌ Sai";
+    btnTrue.addEventListener("click", () => {
+      const isCorrect = t.answer === true;
+      handleQuizAnswer(isCorrect, btnTrue);
+      if (!isCorrect) btnFalse.classList.add("quiz-correct");
+    });
+    btnFalse.addEventListener("click", () => {
+      const isCorrect = t.answer === false;
+      handleQuizAnswer(isCorrect, btnFalse);
+      if (!isCorrect) btnTrue.classList.add("quiz-correct");
+    });
+    optionsEl.appendChild(btnTrue);
+    optionsEl.appendChild(btnFalse);
+  } else if (idx < 15) {
+    const d = set.drag[idx - 10];
+    badge.textContent = `Kéo thả — Câu ${idx - 10 + 1}/5`;
+    questionEl.textContent = "Kéo (hoặc chọn rồi bấm vào) ô đúng với ý nghĩa của thẻ:";
+    const wrap = document.createElement("div");
+    wrap.className = "drag-wrap";
+    const chip = document.createElement("div");
+    chip.className = "drag-chip";
+    chip.textContent = d.label;
+    chip.draggable = true;
+    chip.addEventListener("dragstart", () => chip.classList.add("dragging"));
+    chip.addEventListener("dragend", () => chip.classList.remove("dragging"));
+    chip.addEventListener("click", () => chip.classList.toggle("selected"));
+    wrap.appendChild(chip);
+    const hint = document.createElement("div");
+    hint.className = "drag-hint";
+    hint.textContent = "Kéo thẻ vào ô đúng, hoặc bấm vào thẻ rồi bấm vào ô đúng.";
+    wrap.appendChild(hint);
+    const zonesWrap = document.createElement("div");
+    zonesWrap.className = "drag-zones";
+    const shuffled = [...d.zones].sort(() => Math.random() - 0.5);
+    const zoneEls = [];
+    shuffled.forEach(z => {
+      const zone = document.createElement("div");
+      zone.className = "drag-zone";
+      zone.textContent = z.text;
+      zoneEls.push({ el: zone, correct: z.correct });
+      const answerZone = () => {
+        handleQuizAnswer(z.correct === true, zone);
+        if (z.correct !== true) {
+          const correctZone = zoneEls.find(zz => zz.correct === true);
+          if (correctZone) correctZone.el.classList.add("quiz-correct");
+        }
+      };
+      zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("over"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+      zone.addEventListener("drop", e => { e.preventDefault(); zone.classList.remove("over"); answerZone(); });
+      zone.addEventListener("click", () => { if (chip.classList.contains("selected")) answerZone(); });
+      zonesWrap.appendChild(zone);
+    });
+    wrap.appendChild(zonesWrap);
+    optionsEl.appendChild(wrap);
+  } else {
+    badge.textContent = "Thực hành trên máy tính";
+    questionEl.textContent = set.task;
+    optionsEl.classList.add("quiz-options-task");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-primary";
+    btn.textContent = "✅ Em đã thực hành xong!";
+    btn.addEventListener("click", () => handleQuizAnswer(true, btn));
+    optionsEl.appendChild(btn);
+  }
+}
+
+function handleQuizAnswer(isCorrect, chosenEl) {
+  const optionsEl = document.getElementById("quizOptions");
+  optionsEl.querySelectorAll("button, .drag-zone, .drag-chip").forEach(el => {
+    el.style.pointerEvents = "none";
+  });
+  if (isCorrect) {
+    chosenEl.classList.add("quiz-correct");
+    diamonds += 1;
+    showDiamondPopup(true);
+    fireCelebration();
+  } else {
+    chosenEl.classList.add("quiz-wrong");
+    mistakeRounds++;
+    diamonds = Math.max(0, diamonds - 1);
+    showDiamondPopup(false);
+  }
+  roundIndex++;
+  updateProgressUI();
+  setTimeout(() => {
+    if (roundIndex >= TOTAL_QUIZ_STEPS) {
+      finishBai();
+    } else {
+      renderQuizStep();
+    }
+  }, isCorrect ? 900 : 1100);
+}
+
+function computeLiveStats(roundCorrect, roundTotal) {
+  const liveCorrect = completedCorrect + roundCorrect;
+  const liveTotal = completedTotal + roundTotal;
+  const elapsedSec = sessionStartTime ? (Date.now() - sessionStartTime) / 1000 : 0;
+  const minutes = elapsedSec / 60;
+  const wpm = minutes > 0 ? Math.round((liveCorrect / 5) / minutes) : 0;
+  const acc = liveTotal > 0 ? Math.round((liveCorrect / liveTotal) * 100) : 100;
+  document.getElementById("statTime").textContent = Math.round(elapsedSec);
+  document.getElementById("statWpm").textContent = wpm;
+  document.getElementById("statAcc").textContent = acc;
+}
+
+function spawnFireworks(cx, cy) {
+  const colors = ["#ff6b9d", "#8e6bff", "#4fc3f7", "#ffd166", "#4ecdc4", "#ff9f43"];
+  const burst = document.createElement("div");
+  burst.className = "fw-burst";
+  burst.style.left = cx + "px";
+  burst.style.top = cy + "px";
+  const count = 26;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("div");
+    p.className = "fw-particle";
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const dist = 60 + Math.random() * 90;
+    p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+    p.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    burst.appendChild(p);
+  }
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 850);
+}
+
+function fireCelebration(anchorEl) {
+  const box = anchorEl || getCelebrationAnchor();
+  const rect = box.getBoundingClientRect();
+  spawnFireworks(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  spawnFireworks(rect.left + rect.width * 0.2, rect.top + rect.height / 2);
+  spawnFireworks(rect.left + rect.width * 0.8, rect.top + rect.height / 2);
+}
+
+function showDiamondPopup(isPlus, anchorEl) {
+  const box = anchorEl || getCelebrationAnchor();
+  const rect = box.getBoundingClientRect();
+  const el = document.createElement("div");
+  el.className = "diamond-popup " + (isPlus ? "plus" : "minus");
+  el.textContent = isPlus ? "+1 💎" : "-1 💎";
+  el.style.left = (rect.left + rect.width / 2 - 30) + "px";
+  el.style.top = (rect.top - 10) + "px";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+
+function finishBai() {
+  clearInterval(timerInterval);
+  if (currentMode === "typing") document.getElementById("practiceInput").disabled = true;
+  const doneEl = document.getElementById("practiceDone");
+  const total = getStepTotal();
+  const meta = getBaiMeta(currentBai);
+  const unitWord = currentMode === "typing" ? "lần gõ" : "câu";
+  if (mistakeRounds === 0) {
+    const verb = currentMode === "typing" ? "gõ đúng" : "trả lời đúng";
+    doneEl.innerHTML = `🏆 Xuất sắc! Em đã ${verb} cả ${total} ${unitWord}, không sai một câu nào!<br>💎 Cô Hồng tặng em <span class="diamond-count">${diamonds}</span> kim cương!`;
+  } else {
+    doneEl.innerHTML = `🎉 Em đã hoàn thành ${meta.title}!<br>Có ${mistakeRounds} ${unitWord} chưa đúng trong ${total} ${unitWord}.<br>💎 Cô Hồng tặng em <span class="diamond-count">${diamonds}</span> kim cương!`;
+  }
+  doneEl.classList.add("show");
+  fireCelebration();
+}
+
+function handlePracticeInput(e) {
+  const val = e.target.value;
+  if (sessionStartTime === null && val.length > 0) {
+    sessionStartTime = Date.now();
+    timerInterval = setInterval(() => {
+      const inputVal = document.getElementById("practiceInput").value;
+      let c = 0;
+      for (let i = 0; i < inputVal.length; i++) if (inputVal[i] === currentText[i]) c++;
+      computeLiveStats(c, inputVal.length);
+    }, 500);
+  }
+  const spans = document.querySelectorAll("#practiceText .ch");
+  let roundCorrect = 0;
+  spans.forEach((span, i) => {
+    span.classList.remove("correct", "incorrect", "current");
+    if (i < val.length) {
+      if (val[i] === currentText[i]) {
+        span.classList.add("correct");
+        roundCorrect++;
+      } else {
+        span.classList.add("incorrect");
+      }
+    }
+  });
+  if (val.length < spans.length) {
+    const cur = document.querySelector(`#practiceText .ch[data-i="${val.length}"]`);
+    if (cur) cur.classList.add("current");
+  }
+  computeLiveStats(roundCorrect, val.length);
+
+  if (val.length >= currentText.length) {
+    const roundHadMistake = roundCorrect !== currentText.length;
+    completedCorrect += roundCorrect;
+    completedTotal += val.length;
+    if (roundHadMistake) {
+      mistakeRounds++;
+      diamonds = Math.max(0, diamonds - 1);
+      showDiamondPopup(false);
+    } else {
+      diamonds += 1;
+      showDiamondPopup(true);
+      fireCelebration();
+    }
+    roundIndex++;
+    updateProgressUI();
+    document.getElementById("practiceInput").disabled = true;
+    setTimeout(() => {
+      if (roundIndex >= TOTAL_ROUNDS) {
+        finishBai();
+      } else {
+        document.getElementById("practiceInput").disabled = false;
+        startRound();
+        document.getElementById("practiceInput").focus();
+      }
+    }, roundHadMistake ? 500 : 650);
+  }
+}
+
+document.getElementById("practiceTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".practice-tab");
+  if (!btn) return;
+  loadBai(Number(btn.dataset.cat));
+});
+document.getElementById("practiceInput").addEventListener("input", handlePracticeInput);
+document.getElementById("btnNewText").addEventListener("click", () => {
+  const next = currentBai >= TOTAL_BAI ? 1 : currentBai + 1;
+  loadBai(next);
+});
+document.getElementById("btnReset").addEventListener("click", () => loadBai(currentBai));
+
+loadBai(1);
+
+/* ===== HỌC AI: 10 tiết lý thuyết (đơn giản) + Bài Tập AI (tab riêng) ===== */
+const AI_TOTAL_STEPS = 16;
+
+const aiLessons = [
+  {
+    num: 1,
+    title: "Ôn lại: AI là gì?",
+    activity: "Trò chơi hỏi – đáp nhanh; xem hình và phân loại robot / AI.",
+    goal: "Củng cố khái niệm AI; phân biệt robot và AI trong đời sống.",
+    explainSimple: "AI giống như một người bạn máy tính rất thông minh. Bạn ấy được con người dạy cho biết nhiều điều để giúp đỡ mình. Nhưng bạn ấy không phải là người thật, chỉ là một chương trình trong máy tính thôi.",
+    examples: [
+      "Em hỏi loa \"Trời hôm nay có mưa không?\", loa trả lời được — đó là AI.",
+      "Điện thoại tự mở khóa khi nhìn thấy mặt bố mẹ — đó cũng là AI.",
+      "Khi em xem YouTube, AI tự chọn video tiếp theo cho em xem."
+    ],
+    ghiNho: ["AI là bạn máy tính thông minh.", "AI không phải là người thật."],
+    quiz: {
+      mcq: [
+        { q: "AI là viết tắt của cụm từ nào?", options: ["Trí tuệ nhân tạo", "Trí nhớ tự nhiên", "Trò chơi ảo", "Trường ai đó"], answerIndex: 0 },
+        { q: "AI có phải là con người không?", options: ["Không, AI là chương trình máy tính", "Có, AI là con người", "AI vừa là người vừa là máy", "Không ai biết"], answerIndex: 0 },
+        { q: "Ví dụ nào sau đây là một loại AI em thường gặp?", options: ["Trợ lý ảo trả lời câu hỏi", "Cái bàn học", "Quyển sách", "Cây bút chì"], answerIndex: 0 },
+        { q: "Robot và AI có giống nhau hoàn toàn không?", options: ["Không, robot là cái máy, AI có thể ở bên trong hoặc không", "Có, robot và AI là một", "Robot luôn luôn có AI", "AI luôn luôn là robot"], answerIndex: 0 },
+        { q: "AI có trái tim và biết yêu thương như con người không?", options: ["Không, AI không có trái tim", "Có, AI yêu thương như con người", "AI yêu thương nhiều hơn con người", "Không ai biết"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "AI là một chương trình máy tính được con người tạo ra.", answer: true },
+        { statement: "AI chính là con người thật.", answer: false },
+        { statement: "Loa thông minh trả lời câu hỏi cho em là một ví dụ về AI.", answer: true },
+        { statement: "Mọi robot đều có AI bên trong.", answer: false },
+        { statement: "AI có thể bắt chước một số cách suy nghĩ của con người.", answer: true }
+      ],
+      drag: [
+        { label: "AI", zones: [{ text: "Trí tuệ nhân tạo, một chương trình máy tính", correct: true }, { text: "Một loại trái cây", correct: false }, { text: "Tên một bạn học sinh", correct: false }] },
+        { label: "Robot", zones: [{ text: "Một cái máy, có thể có hoặc không có AI", correct: true }, { text: "Luôn luôn có AI bên trong", correct: false }, { text: "Là con người", correct: false }] },
+        { label: "Trợ lý ảo", zones: [{ text: "Một ví dụ về AI em thường gặp", correct: true }, { text: "Một loại đồ chơi không liên quan AI", correct: false }, { text: "Một môn học", correct: false }] },
+        { label: "Con người", zones: [{ text: "Có trái tim, biết yêu thương", correct: true }, { text: "Là một chương trình máy tính", correct: false }, { text: "Không có cảm xúc", correct: false }] },
+        { label: "Máy tính", zones: [{ text: "Thiết bị có thể chứa chương trình AI", correct: true }, { text: "Một loại thức ăn", correct: false }, { text: "Tên một con vật", correct: false }] }
+      ],
+      task: "Em hãy kể cho cô hoặc bạn nghe về 1 thiết bị có AI mà em từng thấy hoặc dùng ở nhà (ví dụ: loa thông minh, điện thoại nhận diện khuôn mặt...). Xong rồi bấm nút bên dưới nhé!"
+    }
+  },
+  {
+    num: 2,
+    title: "AI học như thế nào?",
+    activity: "\"Huấn luyện AI\" bằng trò chơi dạy phân loại hình (AI tập nhận biết con mèo/chó...).",
+    goal: "Hiểu AI cần dữ liệu, và học qua lặp lại — giống như con người học.",
+    explainSimple: "AI học giống như em học bảng chữ cái. Em phải nhìn đi nhìn lại chữ A nhiều lần mới nhớ được mặt chữ. AI cũng vậy: phải xem thật nhiều hình ảnh giống nhau thì mới \"nhớ\" và nhận ra được.",
+    examples: [
+      "Muốn AI biết đâu là con mèo, người ta cho AI xem cả trăm tấm hình mèo.",
+      "Giống như em tô màu nhiều lần thì mới tô đẹp và đều tay hơn.",
+      "Em nghe đi nghe lại một bài hát thì mới thuộc lời — AI học cũng vậy."
+    ],
+    ghiNho: ["AI học qua xem nhiều ví dụ.", "Càng lặp lại, AI càng giỏi."],
+    quiz: {
+      mcq: [
+        { q: "AI học bằng cách nào?", options: ["Xem thật nhiều ví dụ (dữ liệu) và lặp lại nhiều lần", "Ngủ một giấc là biết hết", "Tự nhiên biết mà không cần học", "Chỉ cần nghe 1 lần là nhớ mãi"], answerIndex: 0 },
+        { q: "Muốn AI nhận biết được con mèo, người ta cần làm gì?", options: ["Cho AI xem thật nhiều hình con mèo", "Cho AI ăn cá", "Vẽ 1 con mèo duy nhất", "Không cần làm gì"], answerIndex: 0 },
+        { q: "Thứ mà AI cần để học được gọi là gì?", options: ["Dữ liệu", "Bánh kẹo", "Đồ chơi", "Quần áo"], answerIndex: 0 },
+        { q: "AI học giống với việc gì của con người?", options: ["Học qua xem ví dụ và luyện tập nhiều lần", "Học qua ngủ mơ", "Học qua ăn uống", "Học qua xem tivi 1 lần"], answerIndex: 0 },
+        { q: "Nếu AI chỉ được xem rất ít hình ảnh, AI sẽ như thế nào?", options: ["Dễ đoán sai vì học chưa đủ", "Luôn đoán đúng 100%", "Không cần học nữa", "Tự nhiên giỏi hơn"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "AI cần có dữ liệu (nhiều ví dụ) để học.", answer: true },
+        { statement: "AI có thể học giỏi ngay cả khi chỉ xem 1 tấm hình duy nhất.", answer: false },
+        { statement: "Học qua lặp lại nhiều lần giúp AI đoán đúng hơn.", answer: true },
+        { statement: "Cách AI học có phần giống với cách con người học qua luyện tập.", answer: true },
+        { statement: "AI không cần xem ví dụ nào cũng có thể tự biết mọi thứ.", answer: false }
+      ],
+      drag: [
+        { label: "Dữ liệu", zones: [{ text: "Những ví dụ (hình ảnh, câu chuyện) để AI học", correct: true }, { text: "Một loại đồ ăn", correct: false }, { text: "Tên một trò chơi", correct: false }] },
+        { label: "Xem nhiều hình con mèo", zones: [{ text: "Cách giúp AI học nhận biết con mèo", correct: true }, { text: "Cách giúp AI biết bơi", correct: false }, { text: "Cách nấu ăn", correct: false }] },
+        { label: "Lặp lại nhiều lần", zones: [{ text: "Giúp AI đoán đúng hơn theo thời gian", correct: true }, { text: "Làm AI quên hết", correct: false }, { text: "Không ảnh hưởng gì", correct: false }] },
+        { label: "Học qua ví dụ", zones: [{ text: "Cách con người và AI đều học được", correct: true }, { text: "Chỉ AI mới học được như vậy", correct: false }, { text: "Chỉ con người mới học được như vậy", correct: false }] },
+        { label: "Ít dữ liệu", zones: [{ text: "Khiến AI dễ đoán sai", correct: true }, { text: "Khiến AI luôn đoán đúng", correct: false }, { text: "Không ảnh hưởng gì đến AI", correct: false }] }
+      ],
+      task: "Em hãy chơi trò chơi: chọn 5 hình con mèo và 5 hình con chó (vẽ hoặc cắt dán), xếp riêng thành 2 nhóm để \"huấn luyện AI\" nhận biết. Xong rồi bấm nút bên dưới nhé!"
+    }
+  },
+  {
+    num: 3,
+    title: "AI và cảm xúc con người",
+    activity: "Đóng vai \"Robot đoán cảm xúc\"; kể chuyện khi em buồn/vui.",
+    goal: "Hiểu AI có thể nhận diện cảm xúc nhưng không cảm nhận được.",
+    explainSimple: "AI có thể nhìn mặt em và đoán xem em đang vui hay buồn, giống như đoán một bức tranh vậy. Nhưng AI không có trái tim, nên AI không thực sự buồn hay vui giống em đâu.",
+    examples: [
+      "Khi em cười thật to, camera điện thoại có thể nhận ra em đang vui.",
+      "Trợ lý ảo nghe giọng em run run có thể đoán em đang lo lắng.",
+      "Nhưng khi bạn thân an ủi em, đó là tình cảm thật, khác với AI đoán."
+    ],
+    ghiNho: ["AI chỉ đoán được vẻ mặt em.", "AI không có trái tim thật."],
+    quiz: {
+      mcq: [
+        { q: "AI có thể làm gì với cảm xúc của con người?", options: ["Đoán cảm xúc qua khuôn mặt, giọng nói", "Thực sự cảm nhận buồn vui như con người", "Có trái tim biết yêu thương", "Không liên quan gì đến cảm xúc"], answerIndex: 0 },
+        { q: "AI có thực sự cảm nhận được nỗi buồn như con người không?", options: ["Không, AI chỉ đoán chứ không cảm nhận", "Có, AI buồn y như con người", "AI buồn nhiều hơn con người", "Không ai biết"], answerIndex: 0 },
+        { q: "Ai là người thực sự có thể cảm nhận buồn, vui, yêu thương từ trái tim?", options: ["Con người", "AI", "Robot", "Máy tính"], answerIndex: 0 },
+        { q: "AI đoán cảm xúc của em dựa vào đâu?", options: ["Khuôn mặt hoặc giọng nói", "Món ăn em thích", "Màu quần áo em mặc", "Ngày sinh của em"], answerIndex: 0 },
+        { q: "Khi trợ lý ảo \"an ủi\" em lúc buồn, điều đó có nghĩa là gì?", options: ["AI chỉ đoán và phản hồi theo chương trình, không thực sự buồn cùng em", "AI thực sự rất buồn cùng em", "AI khóc giống em", "AI không quan tâm gì cả"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "AI có thể đoán cảm xúc qua khuôn mặt hoặc giọng nói.", answer: true },
+        { statement: "AI thực sự cảm nhận được nỗi buồn giống hệt con người.", answer: false },
+        { statement: "Chỉ con người mới có trái tim để yêu thương thật sự.", answer: true },
+        { statement: "AI đoán cảm xúc luôn luôn chính xác 100%.", answer: false },
+        { statement: "Khi AI đoán em đang buồn, đó là dựa vào những gì AI nhìn/nghe thấy, không phải AI tự cảm nhận.", answer: true }
+      ],
+      drag: [
+        { label: "AI đoán cảm xúc", zones: [{ text: "Dựa vào khuôn mặt hoặc giọng nói", correct: true }, { text: "Dựa vào trái tim thật sự", correct: false }, { text: "Dựa vào món ăn", correct: false }] },
+        { label: "Con người", zones: [{ text: "Thực sự cảm nhận buồn, vui, yêu thương", correct: true }, { text: "Chỉ đoán cảm xúc qua hình ảnh", correct: false }, { text: "Không có cảm xúc", correct: false }] },
+        { label: "AI", zones: [{ text: "Chỉ đoán cảm xúc, không cảm nhận thật", correct: true }, { text: "Có trái tim biết yêu thương", correct: false }, { text: "Luôn luôn đoán đúng cảm xúc", correct: false }] },
+        { label: "Robot đoán cảm xúc", zones: [{ text: "Trò chơi giúp em hiểu cách AI nhận diện cảm xúc", correct: true }, { text: "Trò chơi nấu ăn", correct: false }, { text: "Trò chơi thể thao", correct: false }] },
+        { label: "Trợ lý ảo an ủi em", zones: [{ text: "Là phản hồi theo chương trình, không phải cảm nhận thật", correct: true }, { text: "Là AI thật sự khóc cùng em", correct: false }, { text: "Là điều không thể xảy ra", correct: false }] }
+      ],
+      task: "Em hãy đóng vai làm \"Robot đoán cảm xúc\": nhìn nét mặt của một bạn và đoán xem bạn đang vui hay buồn, sau đó hỏi lại xem mình đoán đúng không nhé! Xong rồi bấm nút bên dưới."
+    }
+  },
+  {
+    num: 4,
+    title: "AI nhận biết hình ảnh – âm thanh",
+    activity: "Chơi trò \"AI nhìn – nghe\" (giáo viên giả làm AI); đoán vật, đoán tiếng động.",
+    goal: "Nhận biết khả năng xử lý đa giác quan của AI.",
+    explainSimple: "AI có \"mắt\" là cái camera để nhìn, và có \"tai\" là cái micro để nghe. Nhờ vậy AI có thể nhận ra đây là con gì, đó là tiếng gì.",
+    examples: [
+      "Điện thoại dùng camera để nhận ra khuôn mặt của em.",
+      "Loa thông minh dùng micro để nghe và hiểu em đang nói gì.",
+      "App dịch tiếng động vật nghe tiếng chó sủa rồi đoán ý con chó."
+    ],
+    ghiNho: ["AI dùng camera để nhìn.", "AI dùng micro để nghe."],
+    quiz: {
+      mcq: [
+        { q: "AI dùng bộ phận nào để \"nhìn\" hình ảnh?", options: ["Camera", "Bàn tay", "Mũi", "Chân"], answerIndex: 0 },
+        { q: "AI dùng bộ phận nào để \"nghe\" âm thanh?", options: ["Micro", "Mắt", "Camera", "Tay"], answerIndex: 0 },
+        { q: "Việc AI vừa nhìn vừa nghe được gọi là gì?", options: ["Xử lý đa giác quan", "Xử lý một giác quan", "Không xử lý gì cả", "Chỉ biết nói"], answerIndex: 0 },
+        { q: "Ví dụ nào cho thấy AI đang \"nhìn\" để nhận biết?", options: ["Điện thoại nhận diện khuôn mặt", "Loa phát nhạc ngẫu nhiên", "Quyển sách in chữ", "Cây bút vẽ tranh"], answerIndex: 0 },
+        { q: "Ví dụ nào cho thấy AI đang \"nghe\" để nhận biết?", options: ["Loa thông minh nghe hiểu em nói", "Xem tivi không có tiếng", "Đọc sách im lặng", "Vẽ tranh bằng bút chì"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "AI có thể dùng camera để nhận biết hình ảnh.", answer: true },
+        { statement: "AI có thể dùng micro để nhận biết âm thanh.", answer: true },
+        { statement: "AI chỉ có thể nhìn, không bao giờ có thể nghe.", answer: false },
+        { statement: "Điện thoại nhận diện khuôn mặt là một ví dụ AI dùng \"mắt\" (camera).", answer: true },
+        { statement: "Xử lý đa giác quan nghĩa là AI chỉ dùng được một giác quan duy nhất.", answer: false }
+      ],
+      drag: [
+        { label: "Camera", zones: [{ text: "Giúp AI 'nhìn' hình ảnh", correct: true }, { text: "Giúp AI 'nghe' âm thanh", correct: false }, { text: "Giúp AI nấu ăn", correct: false }] },
+        { label: "Micro", zones: [{ text: "Giúp AI 'nghe' âm thanh", correct: true }, { text: "Giúp AI 'nhìn' hình ảnh", correct: false }, { text: "Giúp AI đi lại", correct: false }] },
+        { label: "Nhận diện khuôn mặt", zones: [{ text: "Ví dụ AI dùng hình ảnh", correct: true }, { text: "Ví dụ AI dùng âm thanh", correct: false }, { text: "Không liên quan đến AI", correct: false }] },
+        { label: "Loa thông minh nghe em nói", zones: [{ text: "Ví dụ AI dùng âm thanh", correct: true }, { text: "Ví dụ AI dùng hình ảnh", correct: false }, { text: "Không liên quan đến AI", correct: false }] },
+        { label: "Đa giác quan", zones: [{ text: "AI dùng nhiều giác quan như nhìn và nghe cùng lúc", correct: true }, { text: "AI chỉ dùng đúng một giác quan", correct: false }, { text: "AI không có giác quan nào", correct: false }] }
+      ],
+      task: "Em hãy chơi trò \"AI nhìn – nghe\": nhắm mắt lại, nghe một âm thanh (ví dụ tiếng vỗ tay) và đoán xem đó là âm thanh gì, giống như cách AI xử lý âm thanh. Xong rồi bấm nút bên dưới nhé!"
+    }
+  },
+  {
+    num: 5,
+    title: "Dự đoán với AI",
+    activity: "Dùng bảng dữ liệu sở thích để AI đoán món ăn – trò chơi \"Nếu... thì...\".",
+    goal: "Hiểu AI dùng dữ liệu để dự đoán, nhưng không luôn chính xác.",
+    explainSimple: "AI giống như một bạn hay đoán trước chuyện gì sắp xảy ra, dựa vào những gì đã biết trước đó. Đoán thì đôi khi đúng, đôi khi sai, giống như em đoán vậy.",
+    examples: [
+      "Biết em hay ăn kem khi trời nóng, AI đoán hôm nay nóng em sẽ thích ăn kem.",
+      "Xem xong một phim hoạt hình, AI đoán em thích xem thêm phim hoạt hình khác.",
+      "Trời có mây đen kéo tới, AI dự báo trời sắp mưa."
+    ],
+    ghiNho: ["AI đoán dựa vào điều đã biết.", "AI đoán không phải luôn đúng."],
+    quiz: {
+      mcq: [
+        { q: "AI dùng gì để dự đoán điều sắp xảy ra?", options: ["Dữ liệu cũ đã biết", "Bói toán", "Đoán mò không cần lý do", "Ngủ mơ"], answerIndex: 0 },
+        { q: "Kiểu suy nghĩ mà AI thường dùng để dự đoán là gì?", options: ["Nếu... thì...", "Có... không có...", "Ừ... không...", "Vâng... dạ..."], answerIndex: 0 },
+        { q: "AI dự đoán có luôn luôn đúng 100% không?", options: ["Không, đôi khi AI cũng đoán sai", "Có, AI luôn đúng tuyệt đối", "AI không bao giờ đoán", "Không ai biết được"], answerIndex: 0 },
+        { q: "AI biết em thích ăn kem khi trời nóng. Đây là loại thông tin gì?", options: ["Dữ liệu giúp AI dự đoán", "Một bí mật không ai biết", "Một câu chuyện cổ tích", "Một bài hát"], answerIndex: 0 },
+        { q: "Việc AI đoán món ăn em thích dựa trên sở thích trước đó gọi là gì?", options: ["Dự đoán", "Vẽ tranh", "Ca hát", "Nấu ăn"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "AI có thể dùng dữ liệu cũ để dự đoán điều sắp xảy ra.", answer: true },
+        { statement: "AI luôn luôn dự đoán đúng 100%, không bao giờ sai.", answer: false },
+        { statement: "Kiểu câu \"Nếu trời nóng thì em thích ăn kem\" là một ví dụ về suy nghĩ dự đoán.", answer: true },
+        { statement: "AI không cần dữ liệu nào cũng có thể dự đoán chính xác.", answer: false },
+        { statement: "Trò chơi \"Nếu... thì...\" giúp em hiểu cách AI dự đoán.", answer: true }
+      ],
+      drag: [
+        { label: "Dự đoán", zones: [{ text: "Dùng dữ liệu cũ để đoán điều sắp xảy ra", correct: true }, { text: "Vẽ một bức tranh", correct: false }, { text: "Hát một bài hát", correct: false }] },
+        { label: "Nếu... thì...", zones: [{ text: "Kiểu suy nghĩ AI dùng để dự đoán", correct: true }, { text: "Một loại đồ ăn", correct: false }, { text: "Tên một trò chơi vận động", correct: false }] },
+        { label: "Dữ liệu sở thích", zones: [{ text: "Giúp AI đoán món ăn em thích", correct: true }, { text: "Giúp AI biết bơi", correct: false }, { text: "Không liên quan gì đến AI", correct: false }] },
+        { label: "AI đoán sai", zones: [{ text: "Có thể xảy ra vì AI không luôn đúng 100%", correct: true }, { text: "Không bao giờ xảy ra", correct: false }, { text: "Chỉ xảy ra với con người", correct: false }] },
+        { label: "Trời nóng → thích ăn kem", zones: [{ text: "Ví dụ về suy nghĩ dự đoán kiểu Nếu...thì...", correct: true }, { text: "Một quy tắc toán học", correct: false }, { text: "Một bài thơ", correct: false }] }
+      ],
+      task: "Em hãy chơi trò \"Nếu... thì...\" cùng bạn: đoán xem nếu trời mưa thì bạn sẽ thích làm gì, dựa trên những gì em biết về bạn ấy. Xong rồi bấm nút bên dưới nhé!"
+    }
+  },
+  {
+    num: 6,
+    title: "AI có thể thiên vị?",
+    activity: "Trò chơi \"Chọn đội\" – AI chỉ chọn bạn có áo đỏ; thảo luận về công bằng.",
+    goal: "Nhận biết nguy cơ thiên vị nếu dữ liệu không công bằng.",
+    explainSimple: "Nếu chỉ dạy AI nhìn thấy một loại bạn thôi, AI sẽ chỉ thích loại bạn đó và quên mất các bạn khác. Vậy nên người dạy AI phải cho AI thấy đủ các bạn khác nhau, để AI đối xử công bằng với tất cả.",
+    examples: [
+      "Nếu chỉ cho AI xem ảnh mèo lông trắng, AI có thể không nhận ra mèo lông đen.",
+      "Nếu chỉ dạy AI thích bạn mặc áo đỏ, AI sẽ bỏ quên bạn mặc áo khác màu.",
+      "Cô giáo cho AI xem đủ hình các bạn trai và bạn gái để AI không thiên vị."
+    ],
+    ghiNho: ["Ít ví dụ khiến AI thiên vị.", "Cần dạy AI đủ mọi điều."],
+    quiz: {
+      mcq: [
+        { q: "Thiên vị nghĩa là gì?", options: ["Đối xử không công bằng, chỉ thích một nhóm", "Đối xử công bằng với tất cả", "Không thích ai cả", "Yêu thương mọi người như nhau"], answerIndex: 0 },
+        { q: "Vì sao AI có thể trở nên thiên vị?", options: ["Vì dữ liệu dạy AI không công bằng", "Vì AI tự nhiên ghét ai đó", "Vì AI có trái tim xấu", "Vì AI không có lý do"], answerIndex: 0 },
+        { q: "Trong trò chơi \"Chọn đội\", AI chỉ chọn bạn mặc áo màu gì?", options: ["Áo đỏ", "Áo xanh", "Áo vàng", "Áo trắng"], answerIndex: 0 },
+        { q: "Làm sao để AI không thiên vị?", options: ["Đưa dữ liệu công bằng, đầy đủ cho AI học", "Chỉ đưa dữ liệu về một nhóm", "Không cho AI học gì cả", "Không quan tâm dữ liệu"], answerIndex: 0 },
+        { q: "Nếu AI chỉ được học từ hình ảnh của một nhóm bạn, điều gì có thể xảy ra?", options: ["AI có thể thiên vị, chỉ nhận ra nhóm đó", "AI sẽ nhận ra tất cả mọi người như nhau", "AI sẽ không học được gì", "Không có gì thay đổi"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "AI có thể trở nên thiên vị nếu dữ liệu dạy nó không công bằng.", answer: true },
+        { statement: "Thiên vị là đối xử công bằng với mọi người.", answer: false },
+        { statement: "Trong trò chơi \"Chọn đội\", nếu chỉ dạy AI thích áo đỏ thì AI sẽ bỏ qua các bạn áo màu khác.", answer: true },
+        { statement: "Để AI công bằng, người tạo ra AI cần đưa dữ liệu đầy đủ, đa dạng.", answer: true },
+        { statement: "AI luôn luôn công bằng dù dữ liệu như thế nào.", answer: false }
+      ],
+      drag: [
+        { label: "Thiên vị", zones: [{ text: "Đối xử không công bằng, chỉ thích một nhóm", correct: true }, { text: "Đối xử công bằng với tất cả", correct: false }, { text: "Không quan tâm ai cả", correct: false }] },
+        { label: "Dữ liệu không công bằng", zones: [{ text: "Nguyên nhân khiến AI bị thiên vị", correct: true }, { text: "Giúp AI công bằng hơn", correct: false }, { text: "Không ảnh hưởng gì đến AI", correct: false }] },
+        { label: "Trò chơi Chọn đội", zones: [{ text: "Giúp em hiểu về sự thiên vị của AI", correct: true }, { text: "Giúp em học nấu ăn", correct: false }, { text: "Giúp em học bơi", correct: false }] },
+        { label: "Dữ liệu công bằng, đầy đủ", zones: [{ text: "Giúp AI không bị thiên vị", correct: true }, { text: "Khiến AI thiên vị hơn", correct: false }, { text: "Không liên quan đến AI", correct: false }] },
+        { label: "Áo đỏ", zones: [{ text: "Màu áo mà AI trong trò chơi chỉ chọn (ví dụ về thiên vị)", correct: true }, { text: "Màu áo AI luôn ghét bỏ", correct: false }, { text: "Không liên quan đến bài học", correct: false }] }
+      ],
+      task: "Em hãy cùng các bạn chơi trò \"Chọn đội\" rồi thảo luận: nếu 'AI' (bạn đóng vai) chỉ chọn bạn mặc áo đỏ, điều đó có công bằng không? Vì sao? Xong rồi bấm nút bên dưới nhé!"
+    }
+  },
+  {
+    num: 7,
+    title: "Khi AI sai",
+    activity: "Xem video AI nhận nhầm ảnh; kể chuyện \"Khi em bị hiểu lầm\".",
+    goal: "Hiểu AI có thể sai; học cách tha thứ và điều chỉnh.",
+    explainSimple: "Không ai hoàn hảo cả, kể cả AI. Đôi khi AI đoán nhầm, giống như lúc em viết sai một chữ. Khi đó người lớn sẽ sửa lại và dạy AI thêm để lần sau AI đoán đúng hơn.",
+    examples: [
+      "AI nhìn nhầm con chó thành con mèo, người lớn liền chỉ lại cho AI biết.",
+      "Giống như khi em đọc nhầm một chữ, cô giáo sửa lại để em đọc đúng.",
+      "Bạn hiểu lầm em, em giải thích lại và bạn hiểu ra, giống AI được sửa vậy."
+    ],
+    ghiNho: ["AI có lúc đoán nhầm, đoán sai.", "Sai thì sửa lại, học tiếp."],
+    quiz: {
+      mcq: [
+        { q: "AI có thể mắc lỗi không?", options: ["Có, AI đôi khi nhận nhầm", "Không, AI luôn luôn đúng", "AI không bao giờ được dùng", "AI chỉ sai khi tắt máy"], answerIndex: 0 },
+        { q: "Khi AI nhận nhầm ảnh con mèo thành con chó, con người nên làm gì?", options: ["Sửa lại và dạy thêm cho AI", "Vứt bỏ AI ngay lập tức", "Không làm gì cả", "Tắt máy vĩnh viễn"], answerIndex: 0 },
+        { q: "Khi em bị bạn hiểu lầm, em nên làm gì?", options: ["Giải thích lại và học cách tha thứ", "Giận dỗi mãi mãi", "Không nói chuyện với bạn nữa", "Khóc suốt ngày"], answerIndex: 0 },
+        { q: "Việc chấp nhận sai lầm và sửa lỗi quan trọng với ai?", options: ["Cả AI và con người", "Chỉ AI", "Chỉ con người", "Không quan trọng với ai"], answerIndex: 0 },
+        { q: "Vì sao AI đôi khi nhận nhầm?", options: ["Vì AI không hoàn hảo, có thể học chưa đủ", "Vì AI cố tình làm sai", "Vì AI ghét con người", "Vì AI không có lý do"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "AI luôn luôn đúng, không bao giờ sai.", answer: false },
+        { statement: "Khi AI nhận nhầm, con người có thể sửa lại và dạy thêm cho AI.", answer: true },
+        { statement: "Con người không bao giờ bị hiểu lầm giống như AI bị nhận nhầm.", answer: false },
+        { statement: "Học cách tha thứ là một kỹ năng quan trọng khi bị hiểu lầm.", answer: true },
+        { statement: "Sửa lỗi và chấp nhận sai lầm chỉ quan trọng đối với AI, không quan trọng với con người.", answer: false }
+      ],
+      drag: [
+        { label: "AI nhận nhầm ảnh", zones: [{ text: "Ví dụ về việc AI có thể sai", correct: true }, { text: "Ví dụ về việc AI luôn đúng", correct: false }, { text: "Không liên quan đến bài học", correct: false }] },
+        { label: "Sửa lại và dạy thêm", zones: [{ text: "Cách con người giúp AI học tốt hơn khi AI sai", correct: true }, { text: "Cách khiến AI sai nhiều hơn", correct: false }, { text: "Không cần làm gì khi AI sai", correct: false }] },
+        { label: "Bị hiểu lầm", zones: [{ text: "Điều có thể xảy ra với cả con người, không chỉ AI", correct: true }, { text: "Chỉ xảy ra với AI", correct: false }, { text: "Không bao giờ xảy ra", correct: false }] },
+        { label: "Tha thứ", zones: [{ text: "Kỹ năng quan trọng khi bị hiểu lầm", correct: true }, { text: "Một loại lỗi sai", correct: false }, { text: "Một loại thức ăn", correct: false }] },
+        { label: "AI không hoàn hảo", zones: [{ text: "Lý do AI đôi khi nhận nhầm", correct: true }, { text: "Lý do AI luôn luôn đúng", correct: false }, { text: "Không liên quan gì đến AI", correct: false }] }
+      ],
+      task: "Em hãy kể một câu chuyện ngắn về lần em bị bạn hiểu lầm, và em đã làm gì để giải thích hoặc tha thứ. Xong rồi bấm nút bên dưới nhé!"
+    }
+  },
+  {
+    num: 8,
+    title: "Em có nên chia sẻ với AI?",
+    activity: "Đóng vai: điều nên – không nên nói với trợ lý ảo.",
+    goal: "Nhận biết ranh giới thông tin cá nhân và an toàn mạng.",
+    explainSimple: "Có những điều bí mật của riêng em, như nhà em ở đâu hay số điện thoại của bố mẹ, thì không nên nói cho AI hoặc người lạ trên mạng biết. Còn những điều như em thích màu gì, con vật nào, thì có thể chia sẻ thoải mái.",
+    examples: [
+      "Nếu loa thông minh hỏi nhà em ở đâu, em nên hỏi bố mẹ trước khi trả lời.",
+      "Em có thể nói cho AI biết em thích màu hồng, không sao cả.",
+      "Không gửi hình ảnh riêng tư của em cho người lạ hay AI trên mạng."
+    ],
+    ghiNho: ["Không nói địa chỉ nhà cho AI.", "Hỏi bố mẹ trước khi chia sẻ."],
+    quiz: {
+      mcq: [
+        { q: "Thông tin nào KHÔNG nên chia sẻ với AI hoặc người lạ trên mạng?", options: ["Địa chỉ nhà và số điện thoại", "Màu sắc em thích", "Con vật em thích", "Món ăn em thích"], answerIndex: 0 },
+        { q: "Trước khi chia sẻ thông tin trên mạng, em nên làm gì?", options: ["Hỏi ý kiến bố mẹ hoặc thầy cô", "Chia sẻ ngay lập tức", "Không cần hỏi ai", "Giữ bí mật với mọi người kể cả bố mẹ"], answerIndex: 0 },
+        { q: "Trợ lý ảo là gì?", options: ["Một loại AI có thể trò chuyện với em", "Một người bạn thật ngoài đời", "Một con vật nuôi", "Một cuốn sách"], answerIndex: 0 },
+        { q: "Thông tin nào có thể chia sẻ an toàn với AI?", options: ["Sở thích như màu sắc, con vật yêu thích", "Mật khẩu tài khoản", "Địa chỉ nhà", "Số điện thoại của bố mẹ"], answerIndex: 0 },
+        { q: "Vì sao em cần cẩn thận khi chia sẻ thông tin cá nhân?", options: ["Để giữ an toàn cho bản thân", "Vì AI thích nghe chuyện riêng tư", "Không có lý do gì cả", "Vì bố mẹ bắt buộc"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "Em nên chia sẻ địa chỉ nhà và số điện thoại với AI hoặc người lạ trên mạng.", answer: false },
+        { statement: "Trước khi chia sẻ thông tin trên mạng, em nên hỏi ý kiến bố mẹ hoặc thầy cô.", answer: true },
+        { statement: "Trợ lý ảo là một loại AI có thể trò chuyện với em.", answer: true },
+        { statement: "Chia sẻ sở thích như màu sắc yêu thích là an toàn hơn chia sẻ mật khẩu.", answer: true },
+        { statement: "Không cần cẩn thận gì khi nói chuyện với AI hoặc người lạ trên mạng.", answer: false }
+      ],
+      drag: [
+        { label: "Địa chỉ nhà, số điện thoại", zones: [{ text: "Thông tin KHÔNG nên chia sẻ với AI/người lạ", correct: true }, { text: "Thông tin nên chia sẻ thoải mái", correct: false }, { text: "Không liên quan đến an toàn mạng", correct: false }] },
+        { label: "Sở thích (màu sắc, con vật...)", zones: [{ text: "Thông tin có thể chia sẻ an toàn", correct: true }, { text: "Thông tin tuyệt đối không được nói", correct: false }, { text: "Không liên quan gì", correct: false }] },
+        { label: "Hỏi ý kiến bố mẹ, thầy cô", zones: [{ text: "Việc nên làm trước khi chia sẻ thông tin trên mạng", correct: true }, { text: "Việc không cần thiết", correct: false }, { text: "Chỉ cần làm một lần trong đời", correct: false }] },
+        { label: "Trợ lý ảo", zones: [{ text: "Một loại AI có thể trò chuyện với em", correct: true }, { text: "Một người bạn ngoài đời thực", correct: false }, { text: "Một con vật nuôi trong nhà", correct: false }] },
+        { label: "An toàn mạng", zones: [{ text: "Biết điều gì nên và không nên chia sẻ trên mạng", correct: true }, { text: "Chia sẻ mọi thứ với bất kỳ ai", correct: false }, { text: "Không liên quan đến internet", correct: false }] }
+      ],
+      task: "Em hãy cùng bạn đóng vai: một bạn làm 'trợ lý ảo' hỏi thông tin, bạn còn lại tập trả lời đúng những điều NÊN và KHÔNG NÊN chia sẻ. Xong rồi bấm nút bên dưới nhé!"
+    }
+  },
+  {
+    num: 9,
+    title: "AI giúp ích điều gì cho thế giới?",
+    activity: "Thảo luận nhóm \"AI giúp đỡ ai?\"; vẽ poster \"AI vì cộng đồng\".",
+    goal: "Hiểu vai trò tích cực của AI trong y tế, giáo dục, môi trường.",
+    explainSimple: "AI không chỉ để chơi, AI còn giúp được rất nhiều người. AI giúp bác sĩ tìm bệnh nhanh hơn, giúp các bạn học bài dễ hơn, và giúp bảo vệ rừng cây, con vật.",
+    examples: [
+      "AI giúp bác sĩ nhìn ảnh chụp và tìm ra bệnh nhanh hơn.",
+      "AI trong app học tập giúp em luyện đọc, luyện toán mỗi ngày.",
+      "AI giúp phát hiện sớm đám cháy trong rừng để cứu cây và thú rừng."
+    ],
+    ghiNho: ["AI giúp bác sĩ, giúp học sinh.", "AI còn giúp bảo vệ rừng."],
+    quiz: {
+      mcq: [
+        { q: "AI có thể giúp ích trong lĩnh vực nào sau đây?", options: ["Y tế, giáo dục, môi trường", "Chỉ chơi game", "Không giúp ích gì cả", "Chỉ dùng để làm phiền con người"], answerIndex: 0 },
+        { q: "AI giúp bác sĩ làm gì?", options: ["Chẩn đoán bệnh nhanh hơn", "Nấu ăn cho bệnh nhân", "Quét dọn bệnh viện", "Không giúp gì cả"], answerIndex: 0 },
+        { q: "AI giúp học sinh như thế nào trong giáo dục?", options: ["Qua các phần mềm học tập thông minh", "Làm bài tập thay học sinh hoàn toàn", "Không giúp gì cả", "Chỉ dùng để chơi game"], answerIndex: 0 },
+        { q: "AI có thể giúp bảo vệ môi trường bằng cách nào?", options: ["Dự báo thời tiết, phát hiện cháy rừng", "Không liên quan gì đến môi trường", "Làm ô nhiễm môi trường hơn", "Chỉ giúp con người giải trí"], answerIndex: 0 },
+        { q: "Poster \"AI vì cộng đồng\" mà các bạn vẽ trong bài học nói về điều gì?", options: ["Vai trò tích cực của AI giúp ích cho mọi người", "Những điều xấu của AI", "Chỉ nói về robot", "Không liên quan đến AI"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "AI có thể giúp bác sĩ chẩn đoán bệnh nhanh hơn.", answer: true },
+        { statement: "AI không giúp ích gì được cho việc học tập của học sinh.", answer: false },
+        { statement: "AI có thể giúp dự báo thời tiết và phát hiện cháy rừng để bảo vệ môi trường.", answer: true },
+        { statement: "AI chỉ có thể dùng để chơi game, không giúp ích gì khác.", answer: false },
+        { statement: "AI có thể giúp ích cho nhiều lĩnh vực như y tế, giáo dục, môi trường.", answer: true }
+      ],
+      drag: [
+        { label: "Y tế", zones: [{ text: "AI giúp bác sĩ chẩn đoán bệnh nhanh hơn", correct: true }, { text: "AI không liên quan gì", correct: false }, { text: "AI chỉ dùng để giải trí", correct: false }] },
+        { label: "Giáo dục", zones: [{ text: "AI giúp học sinh học qua phần mềm thông minh", correct: true }, { text: "AI làm bài tập thay hoàn toàn", correct: false }, { text: "Không liên quan đến AI", correct: false }] },
+        { label: "Môi trường", zones: [{ text: "AI giúp dự báo thời tiết, phát hiện cháy rừng", correct: true }, { text: "AI làm ô nhiễm môi trường", correct: false }, { text: "Không liên quan đến AI", correct: false }] },
+        { label: "Poster AI vì cộng đồng", zones: [{ text: "Thể hiện vai trò tích cực của AI", correct: true }, { text: "Thể hiện điều xấu của AI", correct: false }, { text: "Không liên quan đến bài học", correct: false }] },
+        { label: "AI giúp ích cho thế giới", zones: [{ text: "Chủ đề chính của bài học này", correct: true }, { text: "Không phải chủ đề bài học", correct: false }, { text: "Chỉ nói về trò chơi", correct: false }] }
+      ],
+      task: "Em hãy vẽ một bức tranh (poster) với chủ đề \"AI vì cộng đồng\", thể hiện một cách AI giúp ích cho mọi người mà em thích nhất. Xong rồi bấm nút bên dưới nhé!"
+    }
+  },
+  {
+    num: 10,
+    title: "Triển lãm sáng tạo & tổng kết",
+    activity: "Trưng bày tranh, kể chuyện, trình bày dự án nhóm nhỏ.",
+    goal: "Tổng hợp kiến thức, rèn kỹ năng trình bày – sáng tạo – phản tư.",
+    explainSimple: "Đây là buổi vui để em khoe những gì mình đã học về AI. Em có thể vẽ tranh, kể chuyện, và giới thiệu cho các bạn nghe những điều thú vị về AI mà em nhớ nhất.",
+    examples: [
+      "Em vẽ một bức tranh về chiếc loa thông minh mà nhà em đang dùng.",
+      "Em kể lại câu chuyện về lần AI đoán sai làm em thấy vui.",
+      "Em cùng nhóm bạn giới thiệu một dự án nhỏ về AI trước lớp."
+    ],
+    ghiNho: ["Cùng khoe điều đã học về AI.", "Tự tin kể trước lớp nhé."],
+    quiz: {
+      mcq: [
+        { q: "Buổi học 10 là buổi học về điều gì?", options: ["Triển lãm sáng tạo và tổng kết", "Học bài mới hoàn toàn", "Kiểm tra viết trên giấy", "Nghỉ học"], answerIndex: 0 },
+        { q: "Trong buổi tổng kết, em sẽ làm gì?", options: ["Trưng bày tranh, kể chuyện, trình bày dự án nhỏ", "Chỉ ngồi nghe giảng", "Làm bài kiểm tra viết", "Không làm gì cả"], answerIndex: 0 },
+        { q: "Kỹ năng nào được rèn luyện trong buổi tổng kết?", options: ["Trình bày, sáng tạo, phản tư", "Chỉ có kỹ năng vẽ", "Chỉ có kỹ năng hát", "Không có kỹ năng nào"], answerIndex: 0 },
+        { q: "Buổi tổng kết giúp em làm gì với kiến thức đã học?", options: ["Tổng hợp và ôn lại kiến thức về AI", "Quên hết kiến thức đã học", "Học kiến thức hoàn toàn mới", "Không liên quan gì đến AI"], answerIndex: 0 },
+        { q: "Khi trình bày dự án trước lớp, em nên có thái độ như thế nào?", options: ["Tự tin chia sẻ những gì đã học", "Sợ hãi và không nói gì", "Chỉ đứng im lặng", "Bỏ về giữa chừng"], answerIndex: 0 }
+      ],
+      tf: [
+        { statement: "Buổi học 10 là buổi triển lãm sáng tạo và tổng kết các bài học AI.", answer: true },
+        { statement: "Trong buổi tổng kết, học sinh sẽ trưng bày tranh và trình bày dự án nhỏ.", answer: true },
+        { statement: "Buổi tổng kết không giúp ích gì cho việc ôn lại kiến thức.", answer: false },
+        { statement: "Kỹ năng trình bày và sáng tạo được rèn luyện trong buổi học này.", answer: true },
+        { statement: "Học sinh nên sợ hãi, không tự tin khi trình bày trước lớp.", answer: false }
+      ],
+      drag: [
+        { label: "Triển lãm sáng tạo", zones: [{ text: "Trưng bày tranh, kể chuyện, trình bày dự án", correct: true }, { text: "Làm bài kiểm tra viết", correct: false }, { text: "Nghỉ học cả buổi", correct: false }] },
+        { label: "Tổng kết", zones: [{ text: "Ôn lại và tổng hợp kiến thức đã học về AI", correct: true }, { text: "Học kiến thức hoàn toàn mới", correct: false }, { text: "Không liên quan gì đến bài học trước", correct: false }] },
+        { label: "Kỹ năng trình bày", zones: [{ text: "Được rèn luyện khi thuyết trình dự án trước lớp", correct: true }, { text: "Không liên quan đến buổi tổng kết", correct: false }, { text: "Chỉ dùng khi vẽ tranh", correct: false }] },
+        { label: "Tự tin", zones: [{ text: "Thái độ nên có khi trình bày trước lớp", correct: true }, { text: "Thái độ nên tránh hoàn toàn", correct: false }, { text: "Không quan trọng", correct: false }] },
+        { label: "Dự án nhóm nhỏ", zones: [{ text: "Hoạt động các bạn cùng trình bày trong buổi tổng kết", correct: true }, { text: "Hoạt động chỉ làm một mình", correct: false }, { text: "Không có trong buổi học này", correct: false }] }
+      ],
+      task: "Em hãy chuẩn bị một bức tranh hoặc một câu chuyện ngắn để trình bày trước lớp về điều thú vị nhất em học được về AI. Xong rồi bấm nút bên dưới nhé!"
+    }
+  }
+];
+
+const aiListEl = document.getElementById('aiList');
+aiLessons.forEach((lesson, idx) => {
+  const item = document.createElement('div');
+  item.className = 'lesson-item';
+  const examplesHtml = lesson.examples.map(l => `<li>${l}</li>`).join('');
+  const ghiNhoHtml = lesson.ghiNho.map(l => `<li>${l}</li>`).join('');
+  item.innerHTML = `
+    <div class="lesson-head" data-ai-idx="${idx}">
+      <div class="lesson-num">${lesson.num}</div>
+      <h4>Tiết ${lesson.num}: ${lesson.title}<span class="tag">Học AI</span></h4>
+      <div class="lesson-toggle">+</div>
+    </div>
+    <div class="lesson-body">
+      <div class="grid2">
+        <div><h5>Hoạt động chính</h5><p>${lesson.activity}</p></div>
+        <div><h5>Mục tiêu học tập</h5><p>${lesson.goal}</p></div>
+      </div>
+      <div style="margin-top:16px;">
+        <h5>AI là gì</h5>
+        <p>${lesson.explainSimple}</p>
+      </div>
+      <div style="margin-top:16px;">
+        <h5>Ví dụ</h5>
+        <ul class="ai-example-list">${examplesHtml}</ul>
+      </div>
+      <div class="lesson-summary">
+        <span class="label">✏️ Ghi nhớ (chép vào tập)</span>
+        <ul>${ghiNhoHtml}</ul>
+      </div>
+    </div>
+  `;
+  aiListEl.appendChild(item);
+});
+
+aiListEl.addEventListener('click', (e) => {
+  const head = e.target.closest('.lesson-head');
+  if (!head) return;
+  const item = head.parentElement;
+  const body = item.querySelector('.lesson-body');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('#aiList .lesson-item.open').forEach(el => {
+    el.classList.remove('open');
+    el.querySelector('.lesson-body').style.maxHeight = null;
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+});
+
+/* ===== BÀI TẬP AI: tab riêng, dùng chung 1 khu vực làm bài cho 10 tiết ===== */
+let currentAiTiet = 1;
+let aiStepIndex = 0;
+let aiDiamonds = 0;
+let aiMistakes = 0;
+
+function renderAiTabs() {
+  const wrap = document.getElementById('aiPracticeTabs');
+  wrap.innerHTML = aiLessons.map(l => `
+    <button type="button" class="practice-tab${l.num === currentAiTiet ? ' active' : ''}" data-tiet="${l.num}">Tiết ${l.num}</button>
+  `).join('');
+}
+
+function updateAiProgress() {
+  const lesson = aiLessons.find(l => l.num === currentAiTiet);
+  document.getElementById('aiPracticeTitle').textContent = `Tiết ${lesson.num} — ${lesson.title}`;
+  document.getElementById('aiRoundNow').textContent = Math.min(aiStepIndex + 1, AI_TOTAL_STEPS);
+  document.getElementById('aiRoundTotal').textContent = AI_TOTAL_STEPS;
+  document.getElementById('aiDiamondLive').textContent = aiDiamonds;
+  document.getElementById('aiProgressFill').style.width = Math.round((aiStepIndex / AI_TOTAL_STEPS) * 100) + '%';
+}
+
+function loadAiTiet(num) {
+  currentAiTiet = num;
+  aiStepIndex = 0;
+  aiDiamonds = 0;
+  aiMistakes = 0;
+  renderAiTabs();
+  document.getElementById('aiPracticeDone').classList.remove('show');
+  document.getElementById('aiPracticeDone').innerHTML = '';
+  renderAiStep();
+}
+
+function renderAiStep() {
+  const lesson = aiLessons.find(l => l.num === currentAiTiet);
+  const q = lesson.quiz;
+  const idx = aiStepIndex;
+  const badge = document.getElementById('aiQuizTypeBadge');
+  const questionEl = document.getElementById('aiQuizQuestion');
+  const optionsEl = document.getElementById('aiQuizOptions');
+  optionsEl.className = 'quiz-options';
+  optionsEl.innerHTML = '';
+  updateAiProgress();
+
+  if (idx < 5) {
+    const item = q.mcq[idx];
+    badge.textContent = `Trắc nghiệm — Câu ${idx + 1}/5`;
+    questionEl.textContent = item.q;
+    const letters = ['A', 'B', 'C', 'D'];
+    item.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option-btn';
+      btn.innerHTML = `<span class="quiz-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => {
+        const isCorrect = i === item.answerIndex;
+        handleAiAnswer(isCorrect, btn);
+        if (!isCorrect) optionsEl.children[item.answerIndex].classList.add('quiz-correct');
+      });
+      optionsEl.appendChild(btn);
+    });
+  } else if (idx < 10) {
+    const t = q.tf[idx - 5];
+    badge.textContent = `Đúng hay Sai — Câu ${idx - 5 + 1}/5`;
+    questionEl.textContent = t.statement;
+    optionsEl.classList.add('quiz-options-tf');
+    const btnTrue = document.createElement('button');
+    btnTrue.type = 'button';
+    btnTrue.className = 'quiz-tf-btn quiz-tf-true';
+    btnTrue.textContent = '✅ Đúng';
+    const btnFalse = document.createElement('button');
+    btnFalse.type = 'button';
+    btnFalse.className = 'quiz-tf-btn quiz-tf-false';
+    btnFalse.textContent = '❌ Sai';
+    btnTrue.addEventListener('click', () => {
+      const isCorrect = t.answer === true;
+      handleAiAnswer(isCorrect, btnTrue);
+      if (!isCorrect) btnFalse.classList.add('quiz-correct');
+    });
+    btnFalse.addEventListener('click', () => {
+      const isCorrect = t.answer === false;
+      handleAiAnswer(isCorrect, btnFalse);
+      if (!isCorrect) btnTrue.classList.add('quiz-correct');
+    });
+    optionsEl.appendChild(btnTrue);
+    optionsEl.appendChild(btnFalse);
+  } else if (idx < 15) {
+    const d = q.drag[idx - 10];
+    badge.textContent = `Kéo thả — Câu ${idx - 10 + 1}/5`;
+    questionEl.textContent = 'Kéo (hoặc chọn rồi bấm vào) ô đúng với ý nghĩa của thẻ:';
+    const wrap = document.createElement('div');
+    wrap.className = 'drag-wrap';
+    const chip = document.createElement('div');
+    chip.className = 'drag-chip';
+    chip.textContent = d.label;
+    chip.draggable = true;
+    chip.addEventListener('dragstart', () => chip.classList.add('dragging'));
+    chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+    chip.addEventListener('click', () => chip.classList.toggle('selected'));
+    wrap.appendChild(chip);
+    const hint = document.createElement('div');
+    hint.className = 'drag-hint';
+    hint.textContent = 'Kéo thẻ vào ô đúng, hoặc bấm vào thẻ rồi bấm vào ô đúng.';
+    wrap.appendChild(hint);
+    const zonesWrap = document.createElement('div');
+    zonesWrap.className = 'drag-zones';
+    const shuffled = [...d.zones].sort(() => Math.random() - 0.5);
+    const zoneEls = [];
+    shuffled.forEach(z => {
+      const zone = document.createElement('div');
+      zone.className = 'drag-zone';
+      zone.textContent = z.text;
+      zoneEls.push({ el: zone, correct: z.correct });
+      const answerZone = () => {
+        handleAiAnswer(z.correct === true, zone);
+        if (z.correct !== true) {
+          const correctZone = zoneEls.find(zz => zz.correct === true);
+          if (correctZone) correctZone.el.classList.add('quiz-correct');
+        }
+      };
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+      zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('over'); answerZone(); });
+      zone.addEventListener('click', () => { if (chip.classList.contains('selected')) answerZone(); });
+      zonesWrap.appendChild(zone);
+    });
+    wrap.appendChild(zonesWrap);
+    optionsEl.appendChild(wrap);
+  } else {
+    badge.textContent = 'Thực hành cùng lớp';
+    questionEl.textContent = q.task;
+    optionsEl.classList.add('quiz-options-task');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = '✅ Em đã thực hành xong!';
+    btn.addEventListener('click', () => handleAiAnswer(true, btn));
+    optionsEl.appendChild(btn);
+  }
+}
+
+function handleAiAnswer(isCorrect, chosenEl) {
+  const optionsEl = document.getElementById('aiQuizOptions');
+  optionsEl.querySelectorAll('button, .drag-zone, .drag-chip').forEach(el => { el.style.pointerEvents = 'none'; });
+  const anchor = document.getElementById('aiQuizQuestion');
+  if (isCorrect) {
+    chosenEl.classList.add('quiz-correct');
+    aiDiamonds += 1;
+    showDiamondPopup(true, anchor);
+    fireCelebration(anchor);
+  } else {
+    chosenEl.classList.add('quiz-wrong');
+    aiMistakes++;
+    aiDiamonds = Math.max(0, aiDiamonds - 1);
+    showDiamondPopup(false, anchor);
+  }
+  aiStepIndex++;
+  updateAiProgress();
+  setTimeout(() => {
+    if (aiStepIndex >= AI_TOTAL_STEPS) {
+      finishAiTiet();
+    } else {
+      renderAiStep();
+    }
+  }, isCorrect ? 900 : 1100);
+}
+
+function finishAiTiet() {
+  const lesson = aiLessons.find(l => l.num === currentAiTiet);
+  const doneEl = document.getElementById('aiPracticeDone');
+  if (aiMistakes === 0) {
+    doneEl.innerHTML = `🏆 Xuất sắc! Em đã trả lời đúng cả ${AI_TOTAL_STEPS} câu của Tiết ${currentAiTiet}, không sai một câu nào!<br>💎 Cô Hồng tặng em <span class="diamond-count">${aiDiamonds}</span> kim cương!`;
+  } else {
+    doneEl.innerHTML = `🎉 Em đã hoàn thành Tiết ${currentAiTiet}: ${lesson.title}!<br>Có ${aiMistakes} câu chưa đúng trong ${AI_TOTAL_STEPS} câu.<br>💎 Cô Hồng tặng em <span class="diamond-count">${aiDiamonds}</span> kim cương!`;
+  }
+  doneEl.classList.add('show');
+  fireCelebration(document.getElementById('aiQuizQuestion'));
+}
+
+document.getElementById('aiPracticeTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.practice-tab');
+  if (!btn) return;
+  loadAiTiet(Number(btn.dataset.tiet));
+});
+document.getElementById('aiBtnNext').addEventListener('click', () => {
+  const next = currentAiTiet >= aiLessons.length ? 1 : currentAiTiet + 1;
+  loadAiTiet(next);
+});
+document.getElementById('aiBtnReset').addEventListener('click', () => loadAiTiet(currentAiTiet));
+
+loadAiTiet(1);
+</script>
+
+</body>
+</html>
